@@ -1,173 +1,302 @@
-ROOT: C:\github\pycasta\src\pycasta
-
-PROJECT TREE
-pycasta
-├── .ipynb_checkpoints
-│   ├── tests-checkpoint.ipynb
-│   ├── Untitled-checkpoint.ipynb
-│   ├── Untitled1-checkpoint.ipynb
-│   ├── Untitled2-checkpoint.ipynb
-│   ├── Untitled3-checkpoint.ipynb
-│   └── Untitled4-checkpoint.ipynb
-├── debug
-│   └── export_debug.py
-├── features
-│   ├── __init__.py
-│   ├── geometry_features.py
-│   ├── mouth_features.py
-│   └── occlusion_features_backup.py
-├── pipeline
-│   ├── __init__.py
-│   ├── feature_pipeline.py
-│   ├── models.py
-│   └── scoring_pipeline.py
-├── scorers
-│   ├── __init__.py
-│   └── basic_scorer.py
-├── tests
-│   ├── test_feature_pipeline_hybrid_occlusion.py
-│   └── test_ranking_comparison.py
-├── utils
-│   ├── __init__.py
-│   ├── common.py
-│   ├── data_utils.py
-│   ├── geometry_utils.py
-│   ├── pocket_utils.py
-│   ├── preprocessing_utils.py
-│   ├── report_utils.py
-│   └── sasa_utils.py
-├── validation
-│   └── __init__.py
-├── visualization
-│   ├── alpha_viewer.py
-│   ├── core.py
-│   ├── occlusion_viewer.py
-│   ├── pocket_viewer.py
-│   ├── requirements_viz.txt
-│   ├── run_viz.py
-│   ├── run_viz_alpha_only_no_json.py
-│   ├── surface_viewer.py
-│   └── triangulation_viewer.py
-├── __init__.py
-├── alpha_connectivity.py
-├── alpha_constraints.py
-├── alpha_diagnostics.py
-├── alpha_report_helper.py
-├── alpha_shape.py
-├── alpha_stability.py
-├── atomic_radii.py
-├── cgal_wdelaunay.py
-├── config.py
-├── config.zip
-├── dual_sets.py
-├── dump.py
-├── grid_search.py
-├── occlusion_features.py
-├── optimize_alpha.py
-├── ply_to_obj.py
-├── pocket_detection.py
-├── project_dump.txt
-├── ranking.py
-├── README.md
-├── results_analysis.py
-├── run_analysis.py
-└── tests.ipynb
-
+================================================================================
+FILE: src\pycasta\.ipynb_checkpoints\tests-checkpoint.ipynb
 ================================================================================
 
-FILE CONTENTS
+
+
+================================================================================
+FILE: src\pycasta\.ipynb_checkpoints\Untitled-checkpoint.ipynb
 ================================================================================
 
-### FILE: README.md
-# pycasta
-
-Python package for detection and analysis of protein cavities.
-
-------------------------------------------------------------------------
-
-## Installation
-
--   **Recommended:** Install [Miniconda](https://docs.conda.io/en/latest/miniconda.html) or [Anaconda](https://www.anaconda.com/).
-
--   From the repository root, create and activate the environment:
-
-    ``` bash
-    conda env create -f environment.yml
-    conda activate pycasta-env
-    ```
-
-    *or, alternatively:*
-
-    ``` bash
-    pip install -r requirements.txt
-    ```
-
-    > Note: Some libraries (`freesasa`, `pymol2`, etc.) may require extra steps on Windows.
-
-------------------------------------------------------------------------
-
-## Example Usage
-
-### 1. Using Jupyter Notebook (Recommended)
-
--   From your environment, launch:
-
-    ``` bash
-    jupyter notebook
-    ```
-
--   Open the provided example notebook for step-by-step instructions and visualization.
-
-### 2. Command-line Usage
-
--   To run from the console:
-
-    ``` bash
-    cd source
-    python run_analysis.py
-    ```
-
--   Analysis options can be configured in `config.py`.
-
--   For paired analysis (bound/unbound), ensure that you have set up the directories and correspondence file as below.
-
-------------------------------------------------------------------------
-
-## Example Data
-
-A sample dataset is included for demonstration:
-
--   `data/bounded/` — contains bound-state PDBs:\
-    `1a6w.pdb`, `1qif.pdb`, `3app.pdb`
--   `data/unbounded/` — contains unbound-state PDBs:\
-    `1a6u.pdb`, `1acj.pdb`, `apu.pdb`
--   `data/tables/correspondence.xlsx` — Excel file mapping each bound to its unbound structure, with columns: \| bound_molecule \| unbound_molecule \| \|:--------------:\|:----------------:\| \| 1a6w.pdb \| 1a6u.pdb \| \| 1qif.pdb \| 1acj.pdb \| \| 3app.pdb \| apu.pdb \|
-
-For single-molecule analysis, simply use a PDB file (with heteroatom) in `data/bounded/`.
-
-------------------------------------------------------------------------
-
-## File Placement
-
--   Place `requirements.txt` and `environment.yml` in the root of the repository.
-
-------------------------------------------------------------------------
-
-## Need Help?
-
--   Check the example notebook for a guided workflow.
--   For support, open an issue on GitHub.
 
 
----
+================================================================================
+FILE: src\pycasta\.ipynb_checkpoints\Untitled1-checkpoint.ipynb
+================================================================================
 
-### FILE: __init__.py
+
+
+================================================================================
+FILE: src\pycasta\.ipynb_checkpoints\Untitled2-checkpoint.ipynb
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\.ipynb_checkpoints\Untitled3-checkpoint.ipynb
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\.ipynb_checkpoints\Untitled4-checkpoint.ipynb
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\__init__.py
+================================================================================
+
 # Automatically added to make this a package
 
 
----
+================================================================================
+FILE: src\pycasta\__pycache__\__init__.cpython-310.pyc
+================================================================================
 
-### FILE: alpha_connectivity.py
+
+
+================================================================================
+FILE: src\pycasta\__pycache__\__init__.cpython-311.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\__pycache__\__init__.cpython-312.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\__pycache__\__init__.cpython-313.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\__pycache__\alpha_connectivity.cpython-312.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\__pycache__\alpha_constraints.cpython-312.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\__pycache__\alpha_diagnostics.cpython-311.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\__pycache__\alpha_diagnostics.cpython-312.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\__pycache__\alpha_shape.cpython-310.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\__pycache__\alpha_shape.cpython-311.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\__pycache__\alpha_shape.cpython-312.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\__pycache__\alpha_shape.cpython-313.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\__pycache__\alpha_stability.cpython-311.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\__pycache__\alpha_stability.cpython-312.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\__pycache__\atomic_radii.cpython-310.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\__pycache__\atomic_radii.cpython-311.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\__pycache__\atomic_radii.cpython-312.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\__pycache__\cgal_wdelaunay.cpython-310.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\__pycache__\cgal_wdelaunay.cpython-311.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\__pycache__\cgal_wdelaunay.cpython-312.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\__pycache__\config.cpython-310.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\__pycache__\config.cpython-311.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\__pycache__\config.cpython-312.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\__pycache__\config.cpython-313.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\__pycache__\dual_sets.cpython-310.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\__pycache__\dual_sets.cpython-311.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\__pycache__\dual_sets.cpython-312.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\__pycache__\dump.cpython-312.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\__pycache__\optimize_alpha.cpython-311.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\__pycache__\optimize_alpha.cpython-313.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\__pycache__\pocket_detection.cpython-310.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\__pycache__\pocket_detection.cpython-311.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\__pycache__\pocket_detection.cpython-312.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\__pycache__\ranking.cpython-310.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\__pycache__\ranking.cpython-311.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\__pycache__\ranking.cpython-312.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\__pycache__\results_analysis.cpython-311.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\__pycache__\results_analysis.cpython-312.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\__pycache__\run_analysis.cpython-310.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\__pycache__\run_analysis.cpython-311.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\__pycache__\run_analysis.cpython-312.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\__pycache__\run_analysis.cpython-313.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\alpha_connectivity.py
+================================================================================
+
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 
@@ -277,9 +406,10 @@ def compute_alpha_connectivity_metrics(simplices, alpha_mask):
         "component_size_entropy": component_size_entropy,
     }
 
----
+================================================================================
+FILE: src\pycasta\alpha_constraints.py
+================================================================================
 
-### FILE: alpha_constraints.py
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 
@@ -454,9 +584,10 @@ def apply_alpha_constraints(
 
     return constrained_alpha_mask, stats
 
----
+================================================================================
+FILE: src\pycasta\alpha_diagnostics.py
+================================================================================
 
-### FILE: alpha_diagnostics.py
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 
@@ -1030,9 +1161,10 @@ def run_alpha_diagnostics(
 
     return summary
 
----
+================================================================================
+FILE: src\pycasta\alpha_report_helper.py
+================================================================================
 
-### FILE: alpha_report_helper.py
 import json
 from pathlib import Path
 import pandas as pd
@@ -1061,9 +1193,10 @@ def show_alpha_report(pdb_name, results_dir, display_pngs=True):
     return df, summary
 
 
----
+================================================================================
+FILE: src\pycasta\alpha_shape.py
+================================================================================
 
-### FILE: alpha_shape.py
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
@@ -1576,9 +1709,10 @@ def flow_detection(
     return final_pockets, flow_steps, connectivity_graph
 
 
----
+================================================================================
+FILE: src\pycasta\alpha_stability.py
+================================================================================
 
-### FILE: alpha_stability.py
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 
@@ -1823,9 +1957,10 @@ def alpha_stability(
 
     return summary
 
----
+================================================================================
+FILE: src\pycasta\atomic_radii.py
+================================================================================
 
-### FILE: atomic_radii.py
 # -*- coding: utf-8 -*-
 """
 Created on Fri Mar  7 20:51:16 2025
@@ -1853,9 +1988,10 @@ ATOMIC_RADII_DICT = {
 DEFAULT_RADIUS = 1.5
 
 
----
+================================================================================
+FILE: src\pycasta\cgal_wdelaunay.py
+================================================================================
 
-### FILE: cgal_wdelaunay.py
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
@@ -1899,9 +2035,10 @@ def cgal_weighted_delaunay(protein_coords, radii):
     logging.info(f"[SciPy] Standard Delaunay built: {len(simplices)} simplices.")
     return simplices, None
 
----
+================================================================================
+FILE: src\pycasta\config.py
+================================================================================
 
-### FILE: config.py
 # config.py - versione pulita
 from pathlib import Path
 
@@ -2033,9 +2170,44 @@ def reset_min_pocket_volume():
     global _current_min_pocket_volume
     _current_min_pocket_volume = None
 
----
+================================================================================
+FILE: src\pycasta\config.zip
+================================================================================
 
-### FILE: dual_sets.py
+
+
+================================================================================
+FILE: src\pycasta\debug\export_debug.py
+================================================================================
+
+import json
+from pathlib import Path
+
+
+def export_pocket_debug_json(output_path, protein_coords, candidates):
+    payload = {
+        "protein_coords": protein_coords.tolist(),
+        "pockets": [
+            {
+                "pocket_id": c.pocket_id,
+                "representative_point": c.representative_point,
+                "tetra_indices": list(c.tetra_indices),
+                "features": dict(c.features),
+            }
+            for c in candidates
+        ],
+    }
+
+    output_path = Path(output_path)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+
+    with output_path.open("w", encoding="utf-8") as f:
+        json.dump(payload, f, indent=2)
+
+================================================================================
+FILE: src\pycasta\dual_sets.py
+================================================================================
+
 # -*- coding: utf-8 -*-
 """
 Created on Sat Mar 29 10:52:03 2025
@@ -2292,9 +2464,10 @@ def compute_dual_set_for_pocket(
 # =============================================================================
 
 
----
+================================================================================
+FILE: src\pycasta\dump.py
+================================================================================
 
-### FILE: dump.py
 from pathlib import Path
 import os
 
@@ -2379,9 +2552,261 @@ def main():
 if __name__ == "__main__":
     main()
 
----
+================================================================================
+FILE: src\pycasta\features\__init__.py
+================================================================================
 
-### FILE: grid_search.py
+
+
+================================================================================
+FILE: src\pycasta\features\__pycache__\__init__.cpython-311.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\features\__pycache__\__init__.cpython-312.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\features\__pycache__\geometry_features.cpython-311.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\features\__pycache__\geometry_features.cpython-312.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\features\__pycache__\mouth_features.cpython-311.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\features\__pycache__\mouth_features.cpython-312.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\features\__pycache__\occlusion_features.cpython-311.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\features\__pycache__\occlusion_features.cpython-312.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\features\geometry_features.py
+================================================================================
+
+import numpy as np
+
+from ..pocket_detection import compute_analytic_pocket_volume
+
+
+def compute_pocket_depth_from_tetra(tetra_positions, pocket):
+    if not pocket:
+        return 0.0
+
+    pocket_points = tetra_positions[pocket].reshape(-1, 3)
+    centroid = np.mean(pocket_points, axis=0)
+    distances = np.linalg.norm(pocket_points - centroid, axis=1)
+    return float(np.max(distances))
+
+
+def compute_geometry_features(tetra_positions, pocket):
+    volume = compute_analytic_pocket_volume(tetra_positions, pocket)
+    depth = compute_pocket_depth_from_tetra(tetra_positions, pocket)
+    n_tetra = len(pocket)
+
+    return {
+        "volume": float(volume),
+        "depth": float(depth),
+        "n_tetra": int(n_tetra),
+    }
+
+================================================================================
+FILE: src\pycasta\features\mouth_features.py
+================================================================================
+
+from ..utils.pocket_utils import compute_mouth_parameters
+
+
+def compute_mouth_features_for_all_pockets(ranked_pockets, simplices, protein_coords, ligand_coords=None):
+    return compute_mouth_parameters(
+        ranked_pockets=ranked_pockets,
+        simplices=simplices,
+        protein_coords=protein_coords,
+        ligand_coords=ligand_coords,
+    )
+
+================================================================================
+FILE: src\pycasta\features\occlusion_features_backup.py
+================================================================================
+
+# features/occlusion_features.py
+import numpy as np
+from scipy.spatial import KDTree
+
+
+def fibonacci_sphere(n_points):
+    points = []
+    phi = np.pi * (3.0 - np.sqrt(5.0))
+    for i in range(n_points):
+        y = 1.0 - (i / float(max(n_points - 1, 1))) * 2.0
+        radius = np.sqrt(max(0.0, 1.0 - y * y))
+        theta = phi * i
+        x = np.cos(theta) * radius
+        z = np.sin(theta) * radius
+        points.append([x, y, z])
+    return np.asarray(points, dtype=float)
+
+
+def ray_sphere_intersection(origin, direction, center, radius):
+    oc = origin - center
+    b = 2.0 * np.dot(oc, direction)
+    c = np.dot(oc, oc) - radius * radius
+    disc = b * b - 4.0 * c
+
+    if disc < 0:
+        return None
+
+    sqrt_disc = np.sqrt(disc)
+    t1 = (-b - sqrt_disc) / 2.0
+    t2 = (-b + sqrt_disc) / 2.0
+    valid_ts = [t for t in (t1, t2) if t > 1e-6]
+    return min(valid_ts) if valid_ts else None
+
+
+def _normalize_01(value, low, high):
+    if high <= low:
+        return 0.0
+    return float(np.clip((value - low) / (high - low), 0.0, 1.0))
+
+
+def compute_hybrid_occlusion_features(
+    candidate,
+    protein_coords,
+    protein_atoms,
+    atom_radii,
+    sasa_by_residue=None,
+    num_rays=96,
+    max_distance=12.0,
+    neighbor_radius=16.0,
+    low_sasa_threshold=5.0,
+    kd_tree=None,
+):
+    center = np.asarray(candidate.representative_point, dtype=float)
+    protein_coords = np.asarray(protein_coords, dtype=float)
+    atom_radii = np.asarray(atom_radii, dtype=float)
+
+    if kd_tree is None:
+        kd_tree = KDTree(protein_coords)
+
+    neighbor_indices = kd_tree.query_ball_point(center, r=neighbor_radius)
+
+    if not neighbor_indices:
+        return {
+            "ray_occlusion_fraction": 0.0,
+            "ray_escape_fraction": 1.0,
+            "ray_mean_hit_distance": float(max_distance),
+            "ray_min_hit_distance": float(max_distance),
+            "hit_residue_sasa_mean": 0.0,
+            "low_sasa_hit_fraction": 0.0,
+            "hybrid_occlusion_score": 0.0,
+            "occlusion_debug": {
+                "num_hits": 0,
+                "num_rays": int(num_rays),
+                "hit_atom_indices": [],
+            },
+        }
+
+    local_coords = protein_coords[neighbor_indices]
+    local_radii = atom_radii[neighbor_indices]
+    directions = fibonacci_sphere(num_rays)
+
+    hit_distances = []
+    hit_atom_indices = []
+    hit_residues = []
+
+    for direction in directions:
+        direction = direction / np.linalg.norm(direction)
+        best_t = None
+        best_atom_index = None
+
+        for local_i, (atom_center, atom_radius) in enumerate(zip(local_coords, local_radii)):
+            t_hit = ray_sphere_intersection(center, direction, atom_center, atom_radius)
+            if t_hit is None or t_hit > max_distance:
+                continue
+            if best_t is None or t_hit < best_t:
+                best_t = t_hit
+                best_atom_index = neighbor_indices[local_i]
+
+        if best_atom_index is not None:
+            hit_distances.append(best_t)
+            hit_atom_indices.append(int(best_atom_index))
+            residue_id = str(protein_atoms[best_atom_index].get("resid", ""))
+            hit_residues.append(residue_id)
+
+    num_hits = len(hit_distances)
+    ray_occlusion_fraction = num_hits / float(num_rays)
+    ray_escape_fraction = 1.0 - ray_occlusion_fraction
+    ray_mean_hit_distance = float(np.mean(hit_distances)) if hit_distances else float(max_distance)
+    ray_min_hit_distance = float(np.min(hit_distances)) if hit_distances else float(max_distance)
+
+    sasa_values = []
+    if sasa_by_residue:
+        for residue_id in set(hit_residues):
+            sasa_values.append(float(sasa_by_residue.get(str(residue_id), 0.0)))
+
+    hit_residue_sasa_mean = float(np.mean(sasa_values)) if sasa_values else 0.0
+    low_sasa_hit_fraction = (
+        float(np.mean([value <= low_sasa_threshold for value in sasa_values]))
+        if sasa_values else 0.0
+    )
+
+    mean_hit_distance_norm = _normalize_01(ray_mean_hit_distance, 0.0, max_distance)
+    sasa_norm = _normalize_01(hit_residue_sasa_mean, 0.0, 30.0)
+
+    hybrid_occlusion_score = (
+        0.55 * ray_occlusion_fraction +
+        0.25 * (1.0 - mean_hit_distance_norm) +
+        0.20 * (1.0 - sasa_norm)
+    )
+
+    return {
+        "ray_occlusion_fraction": float(ray_occlusion_fraction),
+        "ray_escape_fraction": float(ray_escape_fraction),
+        "ray_mean_hit_distance": float(ray_mean_hit_distance),
+        "ray_min_hit_distance": float(ray_min_hit_distance),
+        "hit_residue_sasa_mean": float(hit_residue_sasa_mean),
+        "low_sasa_hit_fraction": float(low_sasa_hit_fraction),
+        "hybrid_occlusion_score": float(hybrid_occlusion_score),
+        "occlusion_debug": {
+            "num_hits": int(num_hits),
+            "num_rays": int(num_rays),
+            "hit_atom_indices": hit_atom_indices[:128],
+        },
+    }
+    
+def compute_hybrid_occlusion_features_v2(**kwargs):
+    return compute_hybrid_occlusion_features(**kwargs)
+
+================================================================================
+FILE: src\pycasta\grid_search.py
+================================================================================
+
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
@@ -2510,9 +2935,10 @@ with open(output_file, "w") as f:
 logging.info(f"Grid search summary saved to: {output_file}")
 
 
----
+================================================================================
+FILE: src\pycasta\occlusion_features.py
+================================================================================
 
-### FILE: occlusion_features.py
 # -*- coding: utf-8 -*-
 """
 features/occlusion_features.py
@@ -2703,9 +3129,10 @@ def compute_occlusion_features(
         },
     }
 
----
+================================================================================
+FILE: src\pycasta\optimize_alpha.py
+================================================================================
 
-### FILE: optimize_alpha.py
 import pandas as pd
 
 from .config import (
@@ -2814,9 +3241,176 @@ if __name__ == "__main__":
     )
 
 
----
+================================================================================
+FILE: src\pycasta\pipeline\__init__.py
+================================================================================
 
-### FILE: ply_to_obj.py
+
+
+================================================================================
+FILE: src\pycasta\pipeline\__pycache__\__init__.cpython-311.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\pipeline\__pycache__\__init__.cpython-312.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\pipeline\__pycache__\feature_pipeline.cpython-311.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\pipeline\__pycache__\feature_pipeline.cpython-312.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\pipeline\__pycache__\models.cpython-311.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\pipeline\__pycache__\models.cpython-312.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\pipeline\__pycache__\scoring_pipeline.cpython-311.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\pipeline\__pycache__\scoring_pipeline.cpython-312.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\pipeline\feature_pipeline.py
+================================================================================
+
+import numpy as np
+import logging
+
+from scipy.spatial import KDTree
+
+from .. import config
+
+from .models import PocketCandidate
+from ..features.geometry_features import compute_geometry_features
+from ..features.mouth_features import compute_mouth_features_for_all_pockets
+
+
+def build_pocket_candidates(ranked_pockets, tetra_positions):
+    candidates = []
+
+    for idx, pocket in enumerate(ranked_pockets, start=1):
+        pocket_points = tetra_positions[pocket].reshape(-1, 3)
+        representative_point = np.mean(pocket_points, axis=0).tolist()
+
+        candidates.append(
+            PocketCandidate(
+                pocket_id=idx,
+                tetra_indices=list(pocket),
+                representative_point=representative_point,
+            )
+        )
+
+    return candidates
+
+
+def enrich_with_geometry(candidates, tetra_positions):
+    for candidate in candidates:
+        feats = compute_geometry_features(tetra_positions, candidate.tetra_indices)
+        candidate.volume = feats["volume"]
+        candidate.depth = feats["depth"]
+        candidate.features.update(feats)
+    return candidates
+
+
+def enrich_with_mouth(candidates, ranked_pockets, simplices, protein_coords, ligand_coords=None):
+    mouth_data = compute_mouth_features_for_all_pockets(
+        ranked_pockets=ranked_pockets,
+        simplices=simplices,
+        protein_coords=protein_coords,
+        ligand_coords=ligand_coords,
+    )
+
+    for candidate, mouth in zip(candidates, mouth_data):
+        candidate.mouth_area = mouth.get("mouth_area")
+        candidate.mouth_perimeter = mouth.get("mouth_circumference")
+        candidate.mouth_center = mouth.get("mouth_center")
+        candidate.rim_atoms = mouth.get("rim_atoms", [])
+        candidate.ligand_distance_to_mouth = mouth.get("ligand_distance")
+
+        candidate.features.update(
+            {
+                "mouth_area": candidate.mouth_area,
+                "mouth_perimeter": candidate.mouth_perimeter,
+                "ligand_distance_to_mouth": candidate.ligand_distance_to_mouth,
+                "rim_atom_count": len(candidate.rim_atoms),
+            }
+        )
+
+    return candidates
+
+
+================================================================================
+FILE: src\pycasta\pipeline\models.py
+================================================================================
+
+from dataclasses import dataclass, field
+from typing import Any, Dict, List, Optional
+
+
+@dataclass
+class PocketCandidate:
+    pocket_id: int
+    tetra_indices: List[int]
+    representative_point: Optional[List[float]] = None
+    volume: Optional[float] = None
+    depth: Optional[float] = None
+    mouth_area: Optional[float] = None
+    mouth_perimeter: Optional[float] = None
+    mouth_center: Optional[List[float]] = None
+    rim_atoms: List[int] = field(default_factory=list)
+    ligand_distance_to_mouth: Optional[float] = None
+    features: Dict[str, Any] = field(default_factory=dict)
+    scores: Dict[str, float] = field(default_factory=dict)
+    tags: List[str] = field(default_factory=list)
+
+================================================================================
+FILE: src\pycasta\pipeline\scoring_pipeline.py
+================================================================================
+
+from ..scorers.basic_scorer import compute_basic_score
+
+
+def score_candidates(candidates):
+    for candidate in candidates:
+        candidate.scores["basic"] = compute_basic_score(candidate)
+        candidate.scores["global"] = candidate.scores["basic"]
+
+    return sorted(
+        candidates,
+        key=lambda c: c.scores.get("global", 0.0),
+        reverse=True,
+    )
+
+================================================================================
+FILE: src\pycasta\ply_to_obj.py
+================================================================================
+
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
@@ -2843,9 +3437,10 @@ mesh2.export(obj_path_2)
 print(obj_path_1, obj_path_2)
 
 
----
+================================================================================
+FILE: src\pycasta\pocket_detection.py
+================================================================================
 
-### FILE: pocket_detection.py
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
@@ -3013,9 +3608,16 @@ def detect_pockets(
     }
 
 
----
+================================================================================
+FILE: src\pycasta\project_dump.txt
+================================================================================
 
-### FILE: ranking.py
+
+
+================================================================================
+FILE: src\pycasta\ranking.py
+================================================================================
+
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
@@ -3088,9 +3690,16 @@ def _ranking_percentile_log(volumes, pockets, flowsteps, connectivitygraph):
 
     return scores
 
----
+================================================================================
+FILE: src\pycasta\README.md
+================================================================================
 
-### FILE: results_analysis.py
+
+
+================================================================================
+FILE: src\pycasta\results_analysis.py
+================================================================================
+
 import json
 import logging
 import os
@@ -3325,9 +3934,10 @@ def save_summary_csv(results, output_csv, analysis_type="single"):
     logging.info(f"Summary table saved to CSV: {output_csv}")
     return df
 
----
+================================================================================
+FILE: src\pycasta\run_analysis.py
+================================================================================
 
-### FILE: run_analysis.py
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
@@ -4151,354 +4761,40 @@ if __name__ == "__main__":
     main()
 
 
----
+================================================================================
+FILE: src\pycasta\scorers\__init__.py
+================================================================================
 
-### FILE: debug\export_debug.py
-import json
-from pathlib import Path
 
 
-def export_pocket_debug_json(output_path, protein_coords, candidates):
-    payload = {
-        "protein_coords": protein_coords.tolist(),
-        "pockets": [
-            {
-                "pocket_id": c.pocket_id,
-                "representative_point": c.representative_point,
-                "tetra_indices": list(c.tetra_indices),
-                "features": dict(c.features),
-            }
-            for c in candidates
-        ],
-    }
+================================================================================
+FILE: src\pycasta\scorers\__pycache__\__init__.cpython-311.pyc
+================================================================================
 
-    output_path = Path(output_path)
-    output_path.parent.mkdir(parents=True, exist_ok=True)
 
-    with output_path.open("w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=2)
 
----
+================================================================================
+FILE: src\pycasta\scorers\__pycache__\__init__.cpython-312.pyc
+================================================================================
 
-### FILE: features\__init__.py
 
 
----
-
-### FILE: features\geometry_features.py
-import numpy as np
+================================================================================
+FILE: src\pycasta\scorers\__pycache__\basic_scorer.cpython-311.pyc
+================================================================================
 
-from ..pocket_detection import compute_analytic_pocket_volume
 
 
-def compute_pocket_depth_from_tetra(tetra_positions, pocket):
-    if not pocket:
-        return 0.0
+================================================================================
+FILE: src\pycasta\scorers\__pycache__\basic_scorer.cpython-312.pyc
+================================================================================
 
-    pocket_points = tetra_positions[pocket].reshape(-1, 3)
-    centroid = np.mean(pocket_points, axis=0)
-    distances = np.linalg.norm(pocket_points - centroid, axis=1)
-    return float(np.max(distances))
-
-
-def compute_geometry_features(tetra_positions, pocket):
-    volume = compute_analytic_pocket_volume(tetra_positions, pocket)
-    depth = compute_pocket_depth_from_tetra(tetra_positions, pocket)
-    n_tetra = len(pocket)
-
-    return {
-        "volume": float(volume),
-        "depth": float(depth),
-        "n_tetra": int(n_tetra),
-    }
-
----
-
-### FILE: features\mouth_features.py
-from ..utils.pocket_utils import compute_mouth_parameters
-
-
-def compute_mouth_features_for_all_pockets(ranked_pockets, simplices, protein_coords, ligand_coords=None):
-    return compute_mouth_parameters(
-        ranked_pockets=ranked_pockets,
-        simplices=simplices,
-        protein_coords=protein_coords,
-        ligand_coords=ligand_coords,
-    )
-
----
-
-### FILE: features\occlusion_features_backup.py
-# features/occlusion_features.py
-import numpy as np
-from scipy.spatial import KDTree
-
-
-def fibonacci_sphere(n_points):
-    points = []
-    phi = np.pi * (3.0 - np.sqrt(5.0))
-    for i in range(n_points):
-        y = 1.0 - (i / float(max(n_points - 1, 1))) * 2.0
-        radius = np.sqrt(max(0.0, 1.0 - y * y))
-        theta = phi * i
-        x = np.cos(theta) * radius
-        z = np.sin(theta) * radius
-        points.append([x, y, z])
-    return np.asarray(points, dtype=float)
-
-
-def ray_sphere_intersection(origin, direction, center, radius):
-    oc = origin - center
-    b = 2.0 * np.dot(oc, direction)
-    c = np.dot(oc, oc) - radius * radius
-    disc = b * b - 4.0 * c
-
-    if disc < 0:
-        return None
-
-    sqrt_disc = np.sqrt(disc)
-    t1 = (-b - sqrt_disc) / 2.0
-    t2 = (-b + sqrt_disc) / 2.0
-    valid_ts = [t for t in (t1, t2) if t > 1e-6]
-    return min(valid_ts) if valid_ts else None
-
-
-def _normalize_01(value, low, high):
-    if high <= low:
-        return 0.0
-    return float(np.clip((value - low) / (high - low), 0.0, 1.0))
-
-
-def compute_hybrid_occlusion_features(
-    candidate,
-    protein_coords,
-    protein_atoms,
-    atom_radii,
-    sasa_by_residue=None,
-    num_rays=96,
-    max_distance=12.0,
-    neighbor_radius=16.0,
-    low_sasa_threshold=5.0,
-    kd_tree=None,
-):
-    center = np.asarray(candidate.representative_point, dtype=float)
-    protein_coords = np.asarray(protein_coords, dtype=float)
-    atom_radii = np.asarray(atom_radii, dtype=float)
-
-    if kd_tree is None:
-        kd_tree = KDTree(protein_coords)
-
-    neighbor_indices = kd_tree.query_ball_point(center, r=neighbor_radius)
-
-    if not neighbor_indices:
-        return {
-            "ray_occlusion_fraction": 0.0,
-            "ray_escape_fraction": 1.0,
-            "ray_mean_hit_distance": float(max_distance),
-            "ray_min_hit_distance": float(max_distance),
-            "hit_residue_sasa_mean": 0.0,
-            "low_sasa_hit_fraction": 0.0,
-            "hybrid_occlusion_score": 0.0,
-            "occlusion_debug": {
-                "num_hits": 0,
-                "num_rays": int(num_rays),
-                "hit_atom_indices": [],
-            },
-        }
-
-    local_coords = protein_coords[neighbor_indices]
-    local_radii = atom_radii[neighbor_indices]
-    directions = fibonacci_sphere(num_rays)
-
-    hit_distances = []
-    hit_atom_indices = []
-    hit_residues = []
-
-    for direction in directions:
-        direction = direction / np.linalg.norm(direction)
-        best_t = None
-        best_atom_index = None
-
-        for local_i, (atom_center, atom_radius) in enumerate(zip(local_coords, local_radii)):
-            t_hit = ray_sphere_intersection(center, direction, atom_center, atom_radius)
-            if t_hit is None or t_hit > max_distance:
-                continue
-            if best_t is None or t_hit < best_t:
-                best_t = t_hit
-                best_atom_index = neighbor_indices[local_i]
-
-        if best_atom_index is not None:
-            hit_distances.append(best_t)
-            hit_atom_indices.append(int(best_atom_index))
-            residue_id = str(protein_atoms[best_atom_index].get("resid", ""))
-            hit_residues.append(residue_id)
-
-    num_hits = len(hit_distances)
-    ray_occlusion_fraction = num_hits / float(num_rays)
-    ray_escape_fraction = 1.0 - ray_occlusion_fraction
-    ray_mean_hit_distance = float(np.mean(hit_distances)) if hit_distances else float(max_distance)
-    ray_min_hit_distance = float(np.min(hit_distances)) if hit_distances else float(max_distance)
-
-    sasa_values = []
-    if sasa_by_residue:
-        for residue_id in set(hit_residues):
-            sasa_values.append(float(sasa_by_residue.get(str(residue_id), 0.0)))
-
-    hit_residue_sasa_mean = float(np.mean(sasa_values)) if sasa_values else 0.0
-    low_sasa_hit_fraction = (
-        float(np.mean([value <= low_sasa_threshold for value in sasa_values]))
-        if sasa_values else 0.0
-    )
-
-    mean_hit_distance_norm = _normalize_01(ray_mean_hit_distance, 0.0, max_distance)
-    sasa_norm = _normalize_01(hit_residue_sasa_mean, 0.0, 30.0)
-
-    hybrid_occlusion_score = (
-        0.55 * ray_occlusion_fraction +
-        0.25 * (1.0 - mean_hit_distance_norm) +
-        0.20 * (1.0 - sasa_norm)
-    )
-
-    return {
-        "ray_occlusion_fraction": float(ray_occlusion_fraction),
-        "ray_escape_fraction": float(ray_escape_fraction),
-        "ray_mean_hit_distance": float(ray_mean_hit_distance),
-        "ray_min_hit_distance": float(ray_min_hit_distance),
-        "hit_residue_sasa_mean": float(hit_residue_sasa_mean),
-        "low_sasa_hit_fraction": float(low_sasa_hit_fraction),
-        "hybrid_occlusion_score": float(hybrid_occlusion_score),
-        "occlusion_debug": {
-            "num_hits": int(num_hits),
-            "num_rays": int(num_rays),
-            "hit_atom_indices": hit_atom_indices[:128],
-        },
-    }
-    
-def compute_hybrid_occlusion_features_v2(**kwargs):
-    return compute_hybrid_occlusion_features(**kwargs)
-
----
-
-### FILE: pipeline\__init__.py
-
-
----
-
-### FILE: pipeline\feature_pipeline.py
-import numpy as np
-import logging
-
-from scipy.spatial import KDTree
-
-from .. import config
-
-from .models import PocketCandidate
-from ..features.geometry_features import compute_geometry_features
-from ..features.mouth_features import compute_mouth_features_for_all_pockets
-
-
-def build_pocket_candidates(ranked_pockets, tetra_positions):
-    candidates = []
-
-    for idx, pocket in enumerate(ranked_pockets, start=1):
-        pocket_points = tetra_positions[pocket].reshape(-1, 3)
-        representative_point = np.mean(pocket_points, axis=0).tolist()
-
-        candidates.append(
-            PocketCandidate(
-                pocket_id=idx,
-                tetra_indices=list(pocket),
-                representative_point=representative_point,
-            )
-        )
-
-    return candidates
-
-
-def enrich_with_geometry(candidates, tetra_positions):
-    for candidate in candidates:
-        feats = compute_geometry_features(tetra_positions, candidate.tetra_indices)
-        candidate.volume = feats["volume"]
-        candidate.depth = feats["depth"]
-        candidate.features.update(feats)
-    return candidates
-
-
-def enrich_with_mouth(candidates, ranked_pockets, simplices, protein_coords, ligand_coords=None):
-    mouth_data = compute_mouth_features_for_all_pockets(
-        ranked_pockets=ranked_pockets,
-        simplices=simplices,
-        protein_coords=protein_coords,
-        ligand_coords=ligand_coords,
-    )
-
-    for candidate, mouth in zip(candidates, mouth_data):
-        candidate.mouth_area = mouth.get("mouth_area")
-        candidate.mouth_perimeter = mouth.get("mouth_circumference")
-        candidate.mouth_center = mouth.get("mouth_center")
-        candidate.rim_atoms = mouth.get("rim_atoms", [])
-        candidate.ligand_distance_to_mouth = mouth.get("ligand_distance")
-
-        candidate.features.update(
-            {
-                "mouth_area": candidate.mouth_area,
-                "mouth_perimeter": candidate.mouth_perimeter,
-                "ligand_distance_to_mouth": candidate.ligand_distance_to_mouth,
-                "rim_atom_count": len(candidate.rim_atoms),
-            }
-        )
-
-    return candidates
-
-
----
-
-### FILE: pipeline\models.py
-from dataclasses import dataclass, field
-from typing import Any, Dict, List, Optional
-
-
-@dataclass
-class PocketCandidate:
-    pocket_id: int
-    tetra_indices: List[int]
-    representative_point: Optional[List[float]] = None
-    volume: Optional[float] = None
-    depth: Optional[float] = None
-    mouth_area: Optional[float] = None
-    mouth_perimeter: Optional[float] = None
-    mouth_center: Optional[List[float]] = None
-    rim_atoms: List[int] = field(default_factory=list)
-    ligand_distance_to_mouth: Optional[float] = None
-    features: Dict[str, Any] = field(default_factory=dict)
-    scores: Dict[str, float] = field(default_factory=dict)
-    tags: List[str] = field(default_factory=list)
-
----
-
-### FILE: pipeline\scoring_pipeline.py
-from ..scorers.basic_scorer import compute_basic_score
-
-
-def score_candidates(candidates):
-    for candidate in candidates:
-        candidate.scores["basic"] = compute_basic_score(candidate)
-        candidate.scores["global"] = candidate.scores["basic"]
-
-    return sorted(
-        candidates,
-        key=lambda c: c.scores.get("global", 0.0),
-        reverse=True,
-    )
-
----
-
-### FILE: scorers\__init__.py
-
-
----
-
-### FILE: scorers\basic_scorer.py
+
+
+================================================================================
+FILE: src\pycasta\scorers\basic_scorer.py
+================================================================================
+
 import math
 
 
@@ -4516,9 +4812,16 @@ def compute_basic_score(candidate):
     )
     return float(score)
 
----
+================================================================================
+FILE: src\pycasta\tests\__pycache__\test_feature_pipeline_hybrid_occlusion.cpython-311-pytest-9.0.3.pyc
+================================================================================
 
-### FILE: tests\test_feature_pipeline_hybrid_occlusion.py
+
+
+================================================================================
+FILE: src\pycasta\tests\test_feature_pipeline_hybrid_occlusion.py
+================================================================================
+
 import numpy as np
 
 from pycasta.pipeline.models import PocketCandidate
@@ -4623,9 +4926,10 @@ def test_hybrid_occlusion_disabled_returns_unchanged(monkeypatch):
 
     assert out[0].features == before
 
----
+================================================================================
+FILE: src\pycasta\tests\test_ranking_comparison.py
+================================================================================
 
-### FILE: tests\test_ranking_comparison.py
 """
 Test minimo: confronta baseline vs percentile_log sugli stessi dati sintetici
 e sulle molecole della testShort suite.
@@ -4721,15 +5025,131 @@ def test_top1_consistency_on_real_molecules(pdb_name, tmp_path):
     except Exception as e:
         pytest.skip(f"Pipeline error: {e}")
 
----
+================================================================================
+FILE: src\pycasta\tests.ipynb
+================================================================================
 
-### FILE: utils\__init__.py
+
+
+================================================================================
+FILE: src\pycasta\utils\__init__.py
+================================================================================
+
 # Automatically added to make this a package
 
 
----
+================================================================================
+FILE: src\pycasta\utils\__pycache__\__init__.cpython-310.pyc
+================================================================================
 
-### FILE: utils\common.py
+
+
+================================================================================
+FILE: src\pycasta\utils\__pycache__\__init__.cpython-311.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\utils\__pycache__\__init__.cpython-312.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\utils\__pycache__\data_utils.cpython-310.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\utils\__pycache__\data_utils.cpython-311.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\utils\__pycache__\data_utils.cpython-312.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\utils\__pycache__\geometry_utils.cpython-310.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\utils\__pycache__\geometry_utils.cpython-311.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\utils\__pycache__\geometry_utils.cpython-312.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\utils\__pycache__\pocket_utils.cpython-310.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\utils\__pycache__\pocket_utils.cpython-311.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\utils\__pycache__\pocket_utils.cpython-312.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\utils\__pycache__\preprocessing_utils.cpython-310.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\utils\__pycache__\preprocessing_utils.cpython-311.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\utils\__pycache__\preprocessing_utils.cpython-312.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\utils\__pycache__\sasa_utils.cpython-310.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\utils\__pycache__\sasa_utils.cpython-311.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\utils\__pycache__\sasa_utils.cpython-312.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\utils\common.py
+================================================================================
+
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
@@ -4741,9 +5161,10 @@ A simple module to export Fore and Style from colorama.
 from colorama import Fore, Style
 
 
----
+================================================================================
+FILE: src\pycasta\utils\data_utils.py
+================================================================================
 
-### FILE: utils\data_utils.py
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
@@ -4858,9 +5279,10 @@ def save_pocket_results_csv(result, pdb_id, output_dir="results"):
     print(f"✅ Pocket results saved to {output_csv}")
 
 
----
+================================================================================
+FILE: src\pycasta\utils\geometry_utils.py
+================================================================================
 
-### FILE: utils\geometry_utils.py
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
@@ -5147,9 +5569,10 @@ def compute_power_radii(tetra_indices, coords, radii):
     
     return power_radii
 
----
+================================================================================
+FILE: src\pycasta\utils\pocket_utils.py
+================================================================================
 
-### FILE: utils\pocket_utils.py
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
@@ -5390,9 +5813,10 @@ def compute_spherical_cap_fraction(R, d):
     return V_cap / V_sphere
 
 
----
+================================================================================
+FILE: src\pycasta\utils\preprocessing_utils.py
+================================================================================
 
-### FILE: utils\preprocessing_utils.py
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
@@ -5496,9 +5920,10 @@ def extract_connectivity(ppdb, distance_threshold=CONNECTIVITY_THRESHOLD):
     return connectivity
 
 
----
+================================================================================
+FILE: src\pycasta\utils\report_utils.py
+================================================================================
 
-### FILE: utils\report_utils.py
 import json
 from pathlib import Path
 
@@ -5610,9 +6035,10 @@ def show_alpha_report(pdb_name, results_dir, display_pngs=True):
     }
 
 
----
+================================================================================
+FILE: src\pycasta\utils\sasa_utils.py
+================================================================================
 
-### FILE: utils\sasa_utils.py
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
@@ -5681,15 +6107,59 @@ def evaluate_sasa_contact(
     return min_dist <= threshold
 
 
----
+================================================================================
+FILE: src\pycasta\validation\__init__.py
+================================================================================
 
-### FILE: validation\__init__.py
 # Automatically added to make this a package
 
 
----
+================================================================================
+FILE: src\pycasta\visualization\__pycache__\alpha_viewer.cpython-312.pyc
+================================================================================
 
-### FILE: visualization\alpha_viewer.py
+
+
+================================================================================
+FILE: src\pycasta\visualization\__pycache__\ao_calculator.cpython-312.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\visualization\__pycache__\core.cpython-312.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\visualization\__pycache__\pocket_viewer.cpython-312.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\visualization\__pycache__\run_viz.cpython-312.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\visualization\__pycache__\surface_viewer.cpython-312.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\visualization\__pycache__\triangulation_viewer.cpython-312.pyc
+================================================================================
+
+
+
+================================================================================
+FILE: src\pycasta\visualization\alpha_viewer.py
+================================================================================
+
 # -*- coding: utf-8 -*-
 """visualization/alpha_viewer.py - Finestra 1/3: Alpha Shape Debug"""
 
@@ -5883,9 +6353,10 @@ def show_alpha(mol: MolData, alpha_values: Optional[dict] = None):
     )
     pl.show()
 
----
+================================================================================
+FILE: src\pycasta\visualization\core.py
+================================================================================
 
-### FILE: visualization\core.py
 # -*- coding: utf-8 -*-
 """visualization/core.py"""
 import json, os, numpy as np
@@ -6073,9 +6544,10 @@ def guess_alpha_values(mol: MolData) -> Dict[str, float]:
         "_rg": rg,
     }
 
----
+================================================================================
+FILE: src\pycasta\visualization\occlusion_viewer.py
+================================================================================
 
-### FILE: visualization\occlusion_viewer.py
 # tools/occlusion_viewer.py
 """
 Minimal occlusion viewer for PyCASTA.
@@ -6254,9 +6726,10 @@ def main():
 if __name__ == "__main__":
     main()
 
----
+================================================================================
+FILE: src\pycasta\visualization\pocket_viewer.py
+================================================================================
 
-### FILE: visualization\pocket_viewer.py
 # -*- coding: utf-8 -*-
 """visualization/pocket_viewer.py - Finestra 3/3: Pocket Overview"""
 import numpy as np
@@ -6348,18 +6821,16 @@ def show_pockets(mol: MolData, results_dir: Optional[str] = None):
     pl.show()
 
 
----
-
-### FILE: visualization\requirements_viz.txt
-pyvista>=0.44
-numpy>=1.24
-scipy>=1.11
-matplotlib>=3.7
+================================================================================
+FILE: src\pycasta\visualization\requirements_viz.txt
+================================================================================
 
 
----
 
-### FILE: visualization\run_viz.py
+================================================================================
+FILE: src\pycasta\visualization\run_viz.py
+================================================================================
+
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
@@ -6432,9 +6903,10 @@ if __name__ == "__main__":
     main()
 
 
----
+================================================================================
+FILE: src\pycasta\visualization\run_viz_alpha_only_no_json.py
+================================================================================
 
-### FILE: visualization\run_viz_alpha_only_no_json.py
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
@@ -6518,9 +6990,10 @@ if __name__ == "__main__":
     main()
 
 
----
+================================================================================
+FILE: src\pycasta\visualization\surface_viewer.py
+================================================================================
 
-### FILE: visualization\surface_viewer.py
 # -*- coding: utf-8 -*-
 """visualization/surface_viewer.py - Finestra 2/3: Superficie VdW colorata per AO"""
 import numpy as np
@@ -6632,9 +7105,10 @@ def show_surface(mol: MolData, N_rays=64, resolution=0.5):
     pl.show()
 
 
----
+================================================================================
+FILE: src\pycasta\visualization\triangulation_viewer.py
+================================================================================
 
-### FILE: visualization\triangulation_viewer.py
 # -*- coding: utf-8 -*-
 """visualization/triangulation_viewer.py"""
 
