@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+output_isolated_tests/
+runs/
+data/
+*.zip
+*.npz
+inventory_*.txt
