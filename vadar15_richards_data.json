@@ -1,0 +1,243 @@
+{
+  "model": "vadar15_richards",
+  "provenance": "Transcribed from user-provided vadar_project.tar.gz source excerpts; area/tables.c RICH_RAD + area/calc.c radasn + libc/util.c aliases. Archive hash not yet recorded.",
+  "status": "experimental local evaluation; no VADAR 1.5 binary validation",
+  "radii": {
+    "C4": 0,
+    "C4H": 2,
+    "C4HH": 2,
+    "C4HHH": 2,
+    "C3": 1.7,
+    "C3H": 1.85,
+    "C3HH": 1.85,
+    "O1": 1.4,
+    "O2H": 1.6,
+    "O1O2H": 1.5,
+    "N4": 0,
+    "N4H": 2,
+    "N4HH": 2,
+    "N4HHH": 2,
+    "N3": 1.5,
+    "N3H": 1.7,
+    "N3HH": 1.8,
+    "S2": 1.85,
+    "S2H": 2,
+    "P4": 0,
+    "O1N3HH": 1.6,
+    "Z2ION": 0.74,
+    "FE": 1.7,
+    "C4D": 1.99,
+    "C4DD": 1.99,
+    "C4DDD": 1.99
+  },
+  "residue_atom_types": {
+    "ALA": {
+      "CB": "C4HHH"
+    },
+    "ARG": {
+      "NEH2": "N3HH",
+      "NH2": "N3HH",
+      "NEH1": "N3HH",
+      "NH1": "N3HH",
+      "CZ": "C3",
+      "NE": "N3H",
+      "CD": "C4HH",
+      "CG": "C4HH",
+      "CB": "C4HH"
+    },
+    "ASN": {
+      "ND2": "N3HH",
+      "OD1": "O1",
+      "AD1": "O1N3HH",
+      "AD2": "O1N3HH",
+      "NOD1": "O1N3HH",
+      "NOD2": "O1N3HH",
+      "CG": "C3",
+      "CB": "C4HH"
+    },
+    "ASP": {
+      "OD2": "O1O2H",
+      "OD1": "O1O2H",
+      "CG": "C3",
+      "CB": "C4HH"
+    },
+    "CYS": {
+      "SG": "S2",
+      "CB": "C4HH"
+    },
+    "GLN": {
+      "NE2": "N3HH",
+      "OE1": "O1",
+      "AE1": "O1O2H",
+      "AE2": "O1O2H",
+      "NOE1": "O1O2H",
+      "NOE2": "O1O2H",
+      "CD": "C3",
+      "CB": "C4HH",
+      "CG": "C4HH"
+    },
+    "GLU": {
+      "OE2": "O1O2H",
+      "OE1": "O1O2H",
+      "CD": "C3",
+      "CG": "C4HH",
+      "CB": "C4HH"
+    },
+    "GLY": {},
+    "HIS": {
+      "CD2": "C3H",
+      "CE1": "C3H",
+      "NE2": "N3H",
+      "ND1": "N3",
+      "CG": "C3",
+      "CB": "C4HH"
+    },
+    "ILE": {
+      "CD1": "C4HHH",
+      "CG2": "C4HHH",
+      "CD": "C4HHH",
+      "CG1": "C4HH",
+      "CB": "C4H"
+    },
+    "LEU": {
+      "CD2": "C4HHH",
+      "CD1": "C4HHH",
+      "CG": "C4H",
+      "CB": "C4HH"
+    },
+    "DEU": {
+      "CD2": "C4DDD",
+      "CD1": "C4DDD",
+      "CG": "C4D",
+      "CB": "C4DD"
+    },
+    "LYS": {
+      "NZ": "N4HHH",
+      "CE": "C4HH",
+      "CD": "C4HH",
+      "CG": "C4HH",
+      "CB": "C4HH"
+    },
+    "MET": {
+      "CE": "C4HHH",
+      "SD": "S2",
+      "CB": "C4HH",
+      "CG": "C4HH"
+    },
+    "PHE": {
+      "CD2": "C3H",
+      "CE2": "C3H",
+      "CZ": "C3H",
+      "CE1": "C3H",
+      "CD1": "C3H",
+      "CG": "C3",
+      "CB": "C4HH"
+    },
+    "PRO": {
+      "CG": "C4HH",
+      "CD": "C4HH",
+      "CB": "C4HH"
+    },
+    "SER": {
+      "OG": "O2H",
+      "OG1": "O2H",
+      "CB": "C4HH"
+    },
+    "THR": {
+      "CG2": "C4HHH",
+      "OG": "O2H",
+      "OG1": "O2H",
+      "CB": "C4H"
+    },
+    "TRP": {
+      "CD2": "C3",
+      "CE2": "C3",
+      "CG": "C3",
+      "CE3": "C3H",
+      "CZ3": "C3H",
+      "CH2": "C3H",
+      "CEH2": "C3H",
+      "CZ2": "C3H",
+      "CD1": "C3H",
+      "NE1": "N3H",
+      "CB": "N3H"
+    },
+    "TYR": {
+      "OH": "O2H",
+      "OEH": "O2H",
+      "CD2": "C3H",
+      "CE2": "C3H",
+      "CE1": "C3H",
+      "CD1": "C3H",
+      "CZ": "C3",
+      "CG": "C3",
+      "CB": "C4HH"
+    },
+    "VAL": {
+      "CG2": "C4HHH",
+      "CG1": "C4HHH",
+      "CB": "C4H"
+    },
+    "HEM": {
+      "FE": "FE",
+      "CHA": "C3H",
+      "CHB": "C3H",
+      "CHC": "C3H",
+      "CHD": "C3H",
+      "CAB": "C3H",
+      "CAC": "C3H",
+      "N A": "N3",
+      "N B": "N3",
+      "N C": "N3",
+      "N D": "N3",
+      "C1A": "C3",
+      "C2A": "C3",
+      "C3A": "C3",
+      "C4A": "C3",
+      "CGA": "C3",
+      "C1B": "C3",
+      "C2B": "C3",
+      "C3B": "C3",
+      "C4B": "C3",
+      "C1C": "C3",
+      "C2C": "C3",
+      "C3C": "C3",
+      "C4C": "C3",
+      "C1D": "C3",
+      "C2D": "C3",
+      "C3D": "C3",
+      "C4D": "C3",
+      "CGD": "C3",
+      "CMA": "C4HHH",
+      "CMB": "C4HHH",
+      "CMC": "C4HHH",
+      "CMD": "C4HHH",
+      "CAA": "C4HH",
+      "CBA": "C4HH",
+      "CAD": "C4HH",
+      "CBD": "C4HH",
+      "O1A": "O1O2H",
+      "O2A": "O1O2H",
+      "O1D": "O1O2H",
+      "O2D": "O1O2H",
+      "CBB": "C3HH",
+      "CBC": "C3HH"
+    },
+    "ACE": {
+      "CH3": "C4HHH"
+    },
+    "MSE": {
+      "CE": "C4HHH",
+      "SD": "S2",
+      "CB": "C4HH",
+      "CG": "C4HH"
+    }
+  },
+  "aliases": {
+    "OE": "OE1",
+    "AE1": "OE1",
+    "AE2": "NE2",
+    "AD1": "OD1",
+    "AD2": "ND2"
+  }
+}

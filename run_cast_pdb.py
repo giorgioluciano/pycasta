@@ -17,7 +17,16 @@ def main():
     parser.add_argument("--alpha-squared", type=float, default=0.0)
     parser.add_argument("--reference-manifest", type=Path)
     parser.add_argument("--reference-topology", type=Path)
+    from radius_models import MODELS, assign
+    parser.add_argument('--radius-model', choices=MODELS, default='legacy_element')
+    parser.add_argument('--param-file', type=Path)
+    parser.add_argument('--radii-file', type=Path)
+    parser.add_argument('--probe-radius', type=float, default=0.0)
     a = parser.parse_args()
+    if a.param_file and a.radius_model != 'alpha41_opls':
+        parser.error('--param-file applies only to alpha41_opls')
+    if a.radii_file and a.radius_model != 'explicit':
+        parser.error('--radii-file applies only to explicit')
     alpha_cli = Path(__file__).with_name("cast_alpha.py")
     if not alpha_cli.is_file():
         parser.error("Place this runner next to cast_alpha.py")
@@ -28,7 +37,14 @@ def main():
     import numpy as np
     coord, ligand, _, ppdb = load_and_separate_pdb(str(a.pdb.resolve()))
     coord = np.asarray(coord, dtype=float)
-    radii = np.asarray(calculate_atomic_radii(ppdb), dtype=float)
+    legacy_values = calculate_atomic_radii(ppdb).tolist() if a.radius_model == 'legacy_element' else []
+    try:
+        assigned, radius_metadata = assign(a.radius_model, ppdb, coord.tolist(), a.pdb,
+            legacy_values, a.param_file, a.radii_file, a.probe_radius)
+    except (ValueError, OSError, KeyError) as exc:
+        parser.error(str(exc))
+    radii = np.asarray(assigned, dtype=float)
+    print('RADIUS MODEL:', a.radius_model, radius_metadata['status'], flush=True)
     if radii.ndim != 1 or coord.shape != (len(radii), 3) or len(radii) < 4:
         parser.error("Invalid atom array dimensions")
     if not np.isfinite(coord).all() or not np.isfinite(radii).all() or (radii <= 0).any():
@@ -52,6 +68,8 @@ def main():
                     n_ligand_atoms_loaded_not_used_for_detection=len(ligand),
                     model_note="calculate_atomic_radii unchanged; no additive solvent inflation",
                     coordinates=coord.tolist(), atomic_radii=radii.tolist())
+    manifest['radius_assignment'] = radius_metadata
+    manifest['model_note'] = radius_metadata['status']
     gp, mp = dest / "cast_complex_all_dims.json", dest / "manifest.json"
     for path, data in ((gp, g), (mp, manifest)):
         with path.open("x", encoding="utf-8") as f:
