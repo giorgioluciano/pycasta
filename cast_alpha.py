@@ -6,7 +6,8 @@ from itertools import combinations
 from pathlib import Path
 import numpy as np
 from scipy.spatial import cKDTree
-VERSION='0.1.0'
+VERSION='0.2.0'
+TOPOLOGY_SCHEMA='cast-region-dual-v2'
 NAMES=('vertices','edges','triangles','tetrahedra')
 def load(path):
     return json.loads(Path(path).read_text(encoding='utf-8-sig'))
@@ -45,6 +46,10 @@ def alpha_sets(g):
             if any(f not in K[d-1] for f in combinations(s,d)):
                 raise ValueError('Alpha complex not closed under faces')
     return cells,K
+
+def classify_mouth_count(n):
+    if n<0: raise ValueError('Negative mouth count')
+    return 'cavity' if n==0 else 'pocket' if n==1 else 'simple_connector' if n==2 else 'multiple_connector'
 
 def reconstruct(g):
     if not g.get('ok') or not g.get('alpha_all_dimensions_exported'):
@@ -97,18 +102,22 @@ def reconstruct(g):
         B=[set() for _ in range(4)];B[2]={f for f,nf in counts.items() if nf==1}
         for f in B[2]:
             B[0].update(combinations(f,1));B[1].update(combinations(f,2))
-        P=[C[d]-B[d]-K[d] for d in range(4)]
+        P_internal=[C[d]-B[d]-K[d] for d in range(4)]
+        P=[C[d]-K[d] for d in range(4)]
         mouth=[B[d]-K[d] for d in range(4)]
         mouths=simplex_components(mouth)
         degree=Counter(e for f in B[2] for e in combinations(f,2))
         bad=[{'edge':list(e),'degree':v,'in_alpha':e in K[1]}
              for e,v in sorted(degree.items()) if v!=2]
-        regions.append(dict(region_id=rid,tetra_indices=part,dual_set=serialize(P),
+        regions.append(dict(region_id=rid,tetra_indices=part,dual_set=serialize(P),interior_dual_set=serialize(P_internal),
                             closure_boundary=serialize(B),mouths=mouths,n_mouths=len(mouths),
-                            classification='cavity' if not mouths else 'pocket' if len(mouths)==1 else 'multiple_connector',
+                            classification=classify_mouth_count(len(mouths)),
                             raw_boundary_edge_contacts=bad,
                             boundary_edge_manifold_check=not bad))
     return dict(status='research_alpha',regions=regions,
+                dual_set_definition='closure_of_region_tetrahedra_minus_alpha_complex',
+                interior_dual_set_definition='closure_minus_boundary_minus_alpha_complex; previous dual_set',
+                audit_variant=False,topology_schema=TOPOLOGY_SCHEMA,
                 physical_analytic_measures_computed=False,
                 original_CAST_equivalence_certified=False,
                 flow_predicate_implementation_reverified=False,
@@ -172,6 +181,8 @@ def export_obj(path,faces,xyz):
         for face in faces:f.write('f '+' '.join(str(mapping[i]) for i in face)+'\n')
 
 def compare(report,old):
+    if report.get('topology_schema') != old.get('topology_schema'):
+        return {'matches_reference_topology':False,'differences':['Topology schema mismatch. Legacy references are preserved, not migrated automatically.']}
     bypart={frozenset(r['tetra_indices']):r for r in old['regions']};errors=[]
     if len(bypart)!=len(report['regions']):errors.append('Region count mismatch')
     norm=lambda x: {tuple(sorted(y)) for y in x}
@@ -179,6 +190,8 @@ def compare(report,old):
     for r in report['regions']:
         prev=bypart.get(frozenset(r['tetra_indices']))
         if prev is None:errors.append('Missing corresponding region');continue
+        if r['classification']!=prev.get('classification'):errors.append('Classification differs')
+        if r['n_mouths']!=prev.get('n_mouths'):errors.append('Mouth count differs')
         for section in ('dual_set','closure_boundary'):
             for name in NAMES:
                 if norm(r[section][name])!=norm(prev[section][name]):errors.append(f'{section}/{name} differs')
@@ -225,7 +238,7 @@ def main():
     columns=list(rows[0]) if rows else []
     table='<table border="1"><tr>'+''.join('<th>'+html.escape(k)+'</th>' for k in columns)+'</tr>'
     for row in rows:table+='<tr>'+''.join('<td>'+html.escape(str(row[k]))+'</td>' for k in columns)+'</tr>'
-    (dest/'report.html').write_text('<!doctype html><meta charset="utf-8"><title>CAST research alpha</title><h1>CAST research alpha 0.1</h1><p>NOT certified original CAST. OBJ files are flat diagnostic supports, not molecular surfaces.</p><ul>'+''.join('<li>'+html.escape(x)+'</li>' for x in report['limitations'])+'</ul>'+table+'</table>',encoding='utf-8')
+    (dest/'report.html').write_text('<!doctype html><meta charset="utf-8"><title>CAST research alpha</title><h1>CAST research alpha 0.2</h1><p>NOT certified original CAST. OBJ files are flat diagnostic supports, not molecular surfaces.</p><ul>'+''.join('<li>'+html.escape(x)+'</li>' for x in report['limitations'])+'</ul>'+table+'</table>',encoding='utf-8')
     print(f"Regions: {len(rows)}; mouths: {sum(r['n_mouths'] for r in report['regions'])}")
     print('Reference:',report.get('reference_comparison','not supplied'))
     print('Ranking:', 'numerical free-volume estimate' if a.samples else 'tetrahedral support proxy (NOT physical volume)')
