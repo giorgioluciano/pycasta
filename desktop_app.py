@@ -28,7 +28,7 @@ class CastWindow(tk.Tk):
         self.events = queue.Queue()
         self.busy = False
         self.viewer = None
-        self.mode = tk.StringVar(value="legacy_element — Baseline precedente")
+        self.mode = tk.StringVar(value="pycasta_universal — PyCASTa Universal (baseline per elemento)")
         self.samples = tk.StringVar(value="0")
         self.paths = {
             "pdb": tk.StringVar(value=str(REF / "1fkf.pdb")),
@@ -43,7 +43,7 @@ class CastWindow(tk.Tk):
         ttk.Label(box, text="PyCASTa", font=("Segoe UI", 21)).grid(row=0, column=0, sticky="w")
         ttk.Label(box, text="Interfaccia research — motore esistente invariato").grid(row=0, column=1, sticky="w")
         ttk.Label(box, text="Percorso di calcolo").grid(row=1, column=0, sticky="w", pady=10)
-        ttk.Combobox(box, textvariable=self.mode, state="readonly", values=["legacy_element — Baseline precedente", "alpha41_opls — Alpha Shapes 4.1 (OPLS)", "vadar15_richards — VADAR 1.5 Richards (sperimentale)", "explicit — Raggi espliciti da manifest"]).grid(row=1, column=1, sticky="ew")
+        ttk.Combobox(box, textvariable=self.mode, state="readonly", values=["pycasta_universal — PyCASTa Universal (baseline per elemento)", "alpha41_opls — Alpha Shapes 4.1 (OPLS)", "vadar15_richards — VADAR 1.5 Richards (sperimentale)", "explicit — Raggi espliciti da manifest"]).grid(row=1, column=1, sticky="ew")
         labels = [("pdb", "PDB per calcolo / vista 3D"), ("manifest", "Manifest (solo raggi espliciti)"), ("radii", "JSON raggi (solo raggi espliciti)"), ("out", "Cartella output")]
         for row, (key, label) in enumerate(labels, 2):
             ttk.Label(box, text=label).grid(row=row, column=0, sticky="w", pady=6)
@@ -51,7 +51,7 @@ class CastWindow(tk.Tk):
             ttk.Button(box, text="Sfoglia…", command=lambda k=key: self.browse(k)).grid(row=row, column=2)
         ttk.Label(box, text="Campioni MC: 0 oppure >= 2").grid(row=6, column=0, sticky="w", pady=8)
         ttk.Entry(box, textvariable=self.samples, width=12).grid(row=6, column=1, sticky="w", padx=8)
-        note = ("Legacy: comportamento precedente. Alpha 4.1: lookup sperimentale da param.dat.\n"
+        note = ("PyCASTa Universal: raggi per elemento, non CAST (comportamento precedente). Alpha 4.1: lookup sperimentale da param.dat.\n"
                 "VADAR 1.5: regole sorgenti, solo atomi pesanti; validazione sperimentale.\n"
                 "Raggi espliciti: valori esatti del JSON; nessuna sonda aggiunta dall'interfaccia.\n"
                 "Il PDB deve corrispondere al manifest nella modalità raggi espliciti.\n"

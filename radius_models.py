@@ -4,7 +4,9 @@ import json
 import math
 from pathlib import Path
 
-MODELS = ('legacy_element', 'alpha41_opls', 'vadar15_richards', 'explicit')
+MODELS = ('pycasta_universal', 'alpha41_opls', 'vadar15_richards', 'explicit')
+ALIASES = {'legacy_element': 'pycasta_universal'}
+LABELS = {'pycasta_universal': 'PyCASTa Universal (per-element baseline; not CAST)'}
 DEFAULT_PARAM = Path(r'C:\tmp\alphashape\alpha-4.1-extracted\alpha-4.1\volbl-utilities\param.dat')
 
 def sha(path):
@@ -57,6 +59,8 @@ def lookup_records(records, table):
     return validate(values,len(records)), assignments
 
 def assign(model, ppdb, coordinates, pdb_path, legacy_values, param_file=None, radii_file=None, probe=0.0):
+    requested = model
+    model = ALIASES.get(model, model)
     if model not in MODELS:
         raise ValueError('Unknown radius model')
     if not math.isfinite(probe) or probe < 0:
@@ -65,10 +69,10 @@ def assign(model, ppdb, coordinates, pdb_path, legacy_values, param_file=None, r
     if df[['x_coord','y_coord','z_coord']].to_numpy().tolist() != coordinates:
         raise ValueError('ATOM coordinates/order mismatch')
     n = len(df)
-    meta = dict(schema_version=1,model=model,selection='ATOM only; HETATM excluded (existing pipeline)',probe_radius=probe)
-    if model in ('legacy_element','explicit') and probe != 0:
-        raise ValueError('Probe must be 0 for legacy_element/explicit; explicit radii are used as supplied')
-    if model == 'legacy_element':
+    meta = dict(schema_version=1,model=model,requested_model=requested,selection='ATOM only; HETATM excluded (existing pipeline)',probe_radius=probe)
+    if model in ('pycasta_universal','explicit') and probe != 0:
+        raise ValueError('Probe must be 0 for pycasta_universal/explicit; explicit radii are used as supplied')
+    if model == 'pycasta_universal':
         base = validate(list(legacy_values),n)
         meta.update(policy='existing calculate_atomic_radii including historical default',status='legacy baseline')
     elif model == 'explicit':

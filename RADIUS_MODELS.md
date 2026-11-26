@@ -4,7 +4,7 @@ Selectable models (`radius_models.MODELS`). Base radius, probe and weight are se
 
 | id | Label | Source | Status |
 |---|---|---|---|
-| `legacy_element` | Legacy per-element radii | H 1.20, C 1.70, N 1.55, O 1.52, S 1.80 A; default 1.5 | Baseline, unchanged; silent default kept for historical results |
+| `pycasta_universal` (alias `legacy_element`) | PyCASTa Universal: per-element radii | H 1.20, C 1.70, N 1.55, O 1.52, S 1.80 A; default 1.5 | Baseline, unchanged; silent default kept for historical results |
 | `explicit` | Explicit radii | User-supplied JSON bound to the input coordinates | Unchanged |
 | `alpha41_opls` | Alpha Shapes 4.1 - param.dat (OPLS) | `volbl-utilities/param.dat`, radii column only | Experimental; table fidelity tested; not certified as the CAST 1998 table |
 | `vadar15_richards` | VADAR 1.5 - Richards | `area/tables.c` (RICH_RAD), `area/calc.c` (radasn), `libc/util.c` (aliases) | Verified against the VADAR 1.5 sources; not a validation against CAST 1998 |

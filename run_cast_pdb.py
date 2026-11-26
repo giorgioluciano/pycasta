@@ -17,8 +17,8 @@ def main():
     parser.add_argument("--alpha-squared", type=float, default=0.0)
     parser.add_argument("--reference-manifest", type=Path)
     parser.add_argument("--reference-topology", type=Path)
-    from radius_models import MODELS, assign
-    parser.add_argument('--radius-model', choices=MODELS, default='legacy_element')
+    from radius_models import MODELS, ALIASES, assign
+    parser.add_argument('--radius-model', choices=MODELS + tuple(ALIASES), default='pycasta_universal')
     parser.add_argument('--param-file', type=Path)
     parser.add_argument('--radii-file', type=Path)
     parser.add_argument('--probe-radius', type=float, default=0.0)
@@ -37,7 +37,7 @@ def main():
     import numpy as np
     coord, ligand, _, ppdb = load_and_separate_pdb(str(a.pdb.resolve()))
     coord = np.asarray(coord, dtype=float)
-    legacy_values = calculate_atomic_radii(ppdb).tolist() if a.radius_model == 'legacy_element' else []
+    legacy_values = calculate_atomic_radii(ppdb).tolist() if ALIASES.get(a.radius_model, a.radius_model) == 'pycasta_universal' else []
     try:
         assigned, radius_metadata = assign(a.radius_model, ppdb, coord.tolist(), a.pdb,
             legacy_values, a.param_file, a.radii_file, a.probe_radius)
