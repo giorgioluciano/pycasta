@@ -45,6 +45,9 @@ def main():
         parser.error(str(exc))
     radii = np.asarray(assigned, dtype=float)
     print('RADIUS MODEL:', a.radius_model, radius_metadata['status'], flush=True)
+    rep = radius_metadata.get('element_report')
+    if rep and rep['defaulted_atoms']:
+        print('WARNING: %d atom(s) received the default radius %s; elements: %s' % (rep['defaulted_atoms'], rep['default_radius'], rep['defaulted_elements']), flush=True)
     if radii.ndim != 1 or coord.shape != (len(radii), 3) or len(radii) < 4:
         parser.error("Invalid atom array dimensions")
     if not np.isfinite(coord).all() or not np.isfinite(radii).all() or (radii <= 0).any():

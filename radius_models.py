@@ -58,6 +58,22 @@ def lookup_records(records, table):
         raise ValueError('Unrecognized atoms; no fallback: '+json.dumps(missing,ensure_ascii=False))
     return validate(values,len(records)), assignments
 
+def _legacy_table():
+    try:
+        from pycasta.atomic_radii import ATOMIC_RADII_DICT, DEFAULT_RADIUS
+    except ImportError:
+        return None, None
+    return dict(ATOMIC_RADII_DICT), DEFAULT_RADIUS
+
+def element_report(elements, table, default):
+    counts, unknown = {}, {}
+    for e in (str(x) for x in elements):
+        counts[e] = counts.get(e, 0) + 1
+        if e not in table:
+            unknown[e] = unknown.get(e, 0) + 1
+    return dict(element_counts=dict(sorted(counts.items())), default_radius=default,
+                defaulted_atoms=sum(unknown.values()), defaulted_elements=dict(sorted(unknown.items())),
+                empty_element_atoms=counts.get('', 0))
 def assign(model, ppdb, coordinates, pdb_path, legacy_values, param_file=None, radii_file=None, probe=0.0):
     requested = model
     model = ALIASES.get(model, model)
@@ -75,6 +91,9 @@ def assign(model, ppdb, coordinates, pdb_path, legacy_values, param_file=None, r
     if model == 'pycasta_universal':
         base = validate(list(legacy_values),n)
         meta.update(policy='existing calculate_atomic_radii including historical default',status='legacy baseline')
+        table, default = _legacy_table()
+        meta['element_report'] = (element_report(df['element_symbol'].tolist(), table, default)
+                                  if table is not None and 'element_symbol' in df else None)
     elif model == 'explicit':
         if not radii_file:
             raise ValueError('explicit requires --radii-file')
