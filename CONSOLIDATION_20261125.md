@@ -51,3 +51,15 @@ vadar14_richards, valido soltanto per il PDB 1FKF congelato, e stato rimosso dai
 modelli selezionabili. vadar14_1fkf_reference.json resta come fixture dei test e
 vadar14_1fkf_observed.csv come osservazione VADAR 1.4 per il confronto con
 vadar15_richards. L'accordo su 1FKF non e una validazione generale.
+
+## Riferimenti topologici v2 (1FKF)
+data/reference/1fkf_baseline contiene, per due configurazioni, il complesso CGAL
+compresso e la topologia congelata (schema cast-region-dual-v2):
+- legacy_element: 11 regioni, 29 bocche (raggi per elemento, senza sonda);
+- richards_vadar14_plus1p4: 5 regioni, 4 bocche (Richards + sonda 1,4 A).
+Gli hash dei complessi coincidono con la provenienza registrata nei riferimenti.
+I riferimenti fotografano questa implementazione: non sono una validazione
+indipendente di CAST. test_reference_regression.py li confronta con la
+ricostruzione e verifica l'invarianza rispetto alla rietichettatura degli atomi.
+freeze_topology_reference.py li genera solo da run con raggi, coordinate, hash
+del PDB e alpha uguali a quelli dichiarati; non sovrascrive file esistenti.
