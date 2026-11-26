@@ -10,6 +10,7 @@ def load_data():
 
 def atom_type(residue, atom, data=None):
     d=load_data() if data is None else data
+    if len(atom)>3 or ' ' in atom:raise ValueError('VADAR 1.5 reads at most 3 non-blank characters of an atom name: '+repr(atom))
     a=d['aliases'].get(atom,atom)
     if a in ('OT','OXT','OT1','OT2'):return a,'O1O2H'
     if a=='CA':return a, 'C4D' if residue=='DEU' else 'C4H'

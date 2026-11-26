@@ -1,0 +1,93 @@
+{
+  "archive_sha256": "d8132f330ceea331a75bda025bb5ded74e5cb2beecff9a53aa07100779c3db97",
+  "source_files_sha256": {
+    "area/tables.c": "8c581d6c1381d10978c41e78d4bffb7eea7b9b4b111ce0af1f52749a96cf2401",
+    "area/calc.c": "b79701f21a5362fc2a4ef83ed25189262575cdd99e0564110b6cd93b6533cbe3",
+    "libc/util.c": "e56e626056830b2b2980c964325d8c27008cf441ef4c80568097ca017654de9e"
+  },
+  "package_version_in_configure": "1.5",
+  "verified_radii": 26,
+  "differences": [],
+  "notes": [
+    "RESIDUO ZN: regola jolly Z2ION, non nel json (da gestire nel codice)"
+  ],
+  "model_check": [],
+  "unreachable_rules": [
+    [
+      "ARG",
+      "NEH2",
+      "piu di 3 caratteri (sscanf %3s)"
+    ],
+    [
+      "ARG",
+      "NEH1",
+      "piu di 3 caratteri (sscanf %3s)"
+    ],
+    [
+      "ASN",
+      "AD1",
+      "riscritto da alias in OD1"
+    ],
+    [
+      "ASN",
+      "AD2",
+      "riscritto da alias in ND2"
+    ],
+    [
+      "ASN",
+      "NOD1",
+      "piu di 3 caratteri (sscanf %3s)"
+    ],
+    [
+      "ASN",
+      "NOD2",
+      "piu di 3 caratteri (sscanf %3s)"
+    ],
+    [
+      "GLN",
+      "AE1",
+      "riscritto da alias in OE1"
+    ],
+    [
+      "GLN",
+      "AE2",
+      "riscritto da alias in NE2"
+    ],
+    [
+      "GLN",
+      "NOE1",
+      "piu di 3 caratteri (sscanf %3s)"
+    ],
+    [
+      "GLN",
+      "NOE2",
+      "piu di 3 caratteri (sscanf %3s)"
+    ],
+    [
+      "HEM",
+      "N A",
+      "contiene spazio"
+    ],
+    [
+      "HEM",
+      "N B",
+      "contiene spazio"
+    ],
+    [
+      "HEM",
+      "N C",
+      "contiene spazio"
+    ],
+    [
+      "HEM",
+      "N D",
+      "contiene spazio"
+    ],
+    [
+      "TRP",
+      "CEH2",
+      "piu di 3 caratteri (sscanf %3s)"
+    ]
+  ],
+  "note": "Source-level check only; not a validation against CAST 1998."
+}
