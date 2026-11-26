@@ -30,6 +30,7 @@ class CastWindow(tk.Tk):
         self.viewer = None
         self.mode = tk.StringVar(value="pycasta_universal — PyCASTa Universal (baseline per elemento)")
         self.samples = tk.StringVar(value="0")
+        self.probe = tk.StringVar(value="0")
         self.paths = {
             "pdb": tk.StringVar(value=str(REF / "1fkf.pdb")),
             "manifest": tk.StringVar(value=str(REF / "manifest.json")),
@@ -51,6 +52,10 @@ class CastWindow(tk.Tk):
             ttk.Button(box, text="Sfoglia…", command=lambda k=key: self.browse(k)).grid(row=row, column=2)
         ttk.Label(box, text="Campioni MC: 0 oppure >= 2").grid(row=6, column=0, sticky="w", pady=8)
         ttk.Entry(box, textvariable=self.samples, width=12).grid(row=6, column=1, sticky="w", padx=8)
+        probe_box = ttk.Frame(box)
+        probe_box.grid(row=6, column=2, sticky="w")
+        ttk.Label(probe_box, text="Sonda (\u00c5)").pack(side="left", padx=(0, 6))
+        ttk.Entry(probe_box, textvariable=self.probe, width=6).pack(side="left")
         note = ("PyCASTa Universal: raggi per elemento, non CAST (comportamento precedente). Alpha 4.1: lookup sperimentale da param.dat.\n"
                 "VADAR 1.5: regole sorgenti, solo atomi pesanti; validazione sperimentale.\n"
                 "Raggi espliciti: valori esatti del JSON; nessuna sonda aggiunta dall'interfaccia.\n"
@@ -69,6 +74,16 @@ class CastWindow(tk.Tk):
         box.rowconfigure(10, weight=1)
         self.protocol("WM_DELETE_WINDOW", self.close)
         self.after(100, self.poll)
+
+    def read_probe(self):
+        text = self.probe.get().strip().replace(",", ".")
+        try:
+            value = float(text)
+        except ValueError:
+            raise ValueError("Sonda non valida: usare un numero >= 0 (es. 1.4).")
+        if not (value >= 0 and value < float("inf")):
+            raise ValueError("Sonda non valida: usare un numero finito >= 0.")
+        return value
 
     def browse(self, key):
         if self.busy:
@@ -95,10 +110,12 @@ class CastWindow(tk.Tk):
             if not paths["pdb"].is_file():
                 raise ValueError("Selezionare un PDB esistente.")
             alternative = self.mode.get().startswith("explicit")
+            if alternative and self.read_probe() != 0:
+                raise ValueError("Raggi espliciti: la sonda non si applica, lasciare 0.")
             model = self.mode.get().split(" ")[0]
             radius_args = []
-            if model in ("alpha41_opls", "vadar15_richards"):
-                probe = simpledialog.askfloat("Sonda", "Raggio sonda in Å (0 = raggi di base):", parent=self, initialvalue=0.0, minvalue=0.0)
+            if model in ("pycasta_universal", "alpha41_opls", "vadar15_richards"):
+                probe = self.read_probe()
                 if probe is None:
                     return
                 radius_args = ["--radius-model", model, "--probe-radius", str(probe)]
