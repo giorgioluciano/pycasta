@@ -28,10 +28,16 @@ class PycastaUniversalAlias(unittest.TestCase):
         self.assertEqual(meta_new['requested_model'], 'pycasta_universal')
         self.assertEqual(meta_old['status'], meta_new['status'])
 
-    def test_probe_still_rejected_for_both_ids(self):
+    def test_probe_is_added_once_for_both_ids(self):
         for name in ('legacy_element', 'pycasta_universal'):
-            with self.assertRaises(ValueError):
-                assign(name, self.ppdb, self.coords, 'unused', [1.7] * 4, probe=1.4)
+            values, meta = assign(name, self.ppdb, self.coords, 'unused', [1.7] * 4, probe=1.4)
+            self.assertEqual(values, [round(1.7 + 1.4, 8)] * 4)
+            self.assertEqual(meta['base_atomic_radii'], [1.7] * 4)
+            self.assertEqual(meta['probe_radius'], 1.4)
+
+    def test_zero_probe_leaves_radii_unchanged(self):
+        values, _ = assign('pycasta_universal', self.ppdb, self.coords, 'unused', [1.7] * 4, probe=0.0)
+        self.assertEqual(values, [1.7] * 4)
 
 
 if __name__ == '__main__':

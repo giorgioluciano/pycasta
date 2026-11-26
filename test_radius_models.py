@@ -44,7 +44,8 @@ class RadiusTests(unittest.TestCase):
         f,p=self.reference()
         values,_=assign('legacy_element',p,f['coordinates'],'unused',[1.5]*832)
         self.assertEqual(values,[1.5]*832)
-        with self.assertRaises(ValueError):assign('legacy_element',p,f['coordinates'],'unused',[1.5]*832,probe=1.4)
+        inflated,_=assign('legacy_element',p,f['coordinates'],'unused',[1.5]*832,probe=1.4)
+        self.assertEqual(inflated,[round(1.5+1.4,8)]*832)
     def test_alpha(self):
         df=pd.DataFrame([dict(x_coord=0.,y_coord=0.,z_coord=0.,chain_id='A',residue_number=1,residue_name='GLY',atom_name='N')])
         values,m=assign('alpha41_opls',SimpleNamespace(df={'ATOM':df}),[[0.,0.,0.]],'unused',[],param_file=self.temp('GLY N 0 0 0 1.625\n'),probe=1.4)

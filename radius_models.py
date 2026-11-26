@@ -86,8 +86,8 @@ def assign(model, ppdb, coordinates, pdb_path, legacy_values, param_file=None, r
         raise ValueError('ATOM coordinates/order mismatch')
     n = len(df)
     meta = dict(schema_version=1,model=model,requested_model=requested,selection='ATOM only; HETATM excluded (existing pipeline)',probe_radius=probe)
-    if model in ('pycasta_universal','explicit') and probe != 0:
-        raise ValueError('Probe must be 0 for pycasta_universal/explicit; explicit radii are used as supplied')
+    if model == 'explicit' and probe != 0:
+        raise ValueError('Probe must be 0 for explicit; explicit radii are used as supplied')
     if model == 'pycasta_universal':
         base = validate(list(legacy_values),n)
         meta.update(policy='existing calculate_atomic_radii including historical default',status='legacy baseline')
