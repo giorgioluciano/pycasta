@@ -45,3 +45,9 @@ Le versioni precedenti restano nel checkpoint 8aab345.
 
 Il superamento della suite non certifica l'equivalenza con CAST storico,
 non costituisce una prova manuale della GUI e non aggiunge misure analitiche.
+
+## Rimozione del modello di una sola struttura
+vadar14_richards, valido soltanto per il PDB 1FKF congelato, e stato rimosso dai
+modelli selezionabili. vadar14_1fkf_reference.json resta come fixture dei test e
+vadar14_1fkf_observed.csv come osservazione VADAR 1.4 per il confronto con
+vadar15_richards. L'accordo su 1FKF non e una validazione generale.

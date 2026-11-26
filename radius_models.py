@@ -4,7 +4,7 @@ import json
 import math
 from pathlib import Path
 
-MODELS = ('legacy_element', 'alpha41_opls', 'vadar15_richards', 'vadar14_richards', 'explicit')
+MODELS = ('legacy_element', 'alpha41_opls', 'vadar15_richards', 'explicit')
 DEFAULT_PARAM = Path(r'C:\tmp\alphashape\alpha-4.1-extracted\alpha-4.1\volbl-utilities\param.dat')
 
 def sha(path):
@@ -101,13 +101,7 @@ def assign(model, ppdb, coordinates, pdb_path, legacy_values, param_file=None, r
         base, details = assign_dataframe(df)
         meta.update(details)
     else:
-        fixture_path = Path(__file__).with_name('vadar14_1fkf_reference.json')
-        fixture = json.loads(fixture_path.read_text())
-        if sha(pdb_path) != fixture['input_sha256'] or coordinates != fixture['coordinates']:
-            raise ValueError('vadar14_richards: only the verified 1fkf_atoms.pdb reference is supported. General VADAR typing table/rules are not installed. No fallback.')
-        base = validate(fixture['atomic_radii'],n)
-        meta.update(source_sha256=sha(fixture_path),status='frozen 1FKF VADAR 1.4 Richards reference only',
-                    limitations='Not a general Richards assigner; no external VADAR call')
+        raise ValueError('Unknown radius model')
     effective = validate(base if probe == 0 else [round(v+probe,8) for v in base],n)
     meta.update(base_atomic_radii=base,effective_atomic_radii=effective,
                 backend_input='radii (not squared weights); backend implementation unchanged')

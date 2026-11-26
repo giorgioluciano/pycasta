@@ -1,7 +1,6 @@
-import json, tempfile, unittest
+import csv, json, tempfile, unittest
 from pathlib import Path
 from types import SimpleNamespace
-from unittest.mock import patch
 import pandas as pd
 from radius_models import load_param, lookup_records, assign
 
@@ -26,17 +25,21 @@ class RadiusTests(unittest.TestCase):
         f=json.loads(Path(__file__).with_name('vadar14_1fkf_reference.json').read_text())
         df=pd.DataFrame(f['coordinates'],columns=['x_coord','y_coord','z_coord'])
         return f,SimpleNamespace(df={'ATOM':df})
-    def test_vadar_832_base_and_probe(self):
+    def test_vadar15_reproduces_vadar14_1fkf_observations(self):
+        f,_=self.reference()
+        with Path(__file__).with_name('vadar14_1fkf_observed.csv').open(newline='',encoding='utf-8-sig') as h:
+            rows=list(csv.DictReader(h))
+        self.assertEqual(len(rows),832)
+        df=pd.DataFrame(f['coordinates'],columns=['x_coord','y_coord','z_coord'])
+        df['residue_name']=[x['res'] for x in rows];df['atom_name']=[x['atom'] for x in rows]
+        values,meta=assign('vadar15_richards',SimpleNamespace(df={'ATOM':df}),f['coordinates'],'unused',[],probe=1.4)
+        self.assertEqual(meta['base_atomic_radii'],f['atomic_radii'])
+        self.assertEqual(values,[round(v+1.4,8) for v in f['atomic_radii']])
+    def test_single_structure_model_removed(self):
+        from radius_models import MODELS
         f,p=self.reference()
-        with patch('radius_models.sha',return_value=f['input_sha256']):
-            values,_=assign('vadar14_richards',p,f['coordinates'],'unused',[])
-            self.assertEqual(values,f['atomic_radii']);self.assertEqual(len(values),832)
-            values,_=assign('vadar14_richards',p,f['coordinates'],'unused',[],probe=1.4)
-            self.assertEqual(values,[round(v+1.4,8) for v in f['atomic_radii']])
-    def test_vadar_wrong_file(self):
-        f,p=self.reference()
-        with patch('radius_models.sha',return_value='wrong'):
-            with self.assertRaises(ValueError):assign('vadar14_richards',p,f['coordinates'],'unused',[])
+        self.assertNotIn('vadar14_richards',MODELS)
+        with self.assertRaises(ValueError):assign('vadar14_richards',p,f['coordinates'],'unused',[])
     def test_legacy(self):
         f,p=self.reference()
         values,_=assign('legacy_element',p,f['coordinates'],'unused',[1.5]*832)
