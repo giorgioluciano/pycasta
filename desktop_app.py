@@ -44,7 +44,7 @@ class CastWindow(tk.Tk):
         ttk.Label(box, text="PyCASTa", font=("Segoe UI", 21)).grid(row=0, column=0, sticky="w")
         ttk.Label(box, text="Interfaccia research — motore esistente invariato").grid(row=0, column=1, sticky="w")
         ttk.Label(box, text="Percorso di calcolo").grid(row=1, column=0, sticky="w", pady=10)
-        ttk.Combobox(box, textvariable=self.mode, state="readonly", values=["pycasta_universal — PyCASTa Universal (baseline per elemento)", "alpha41_opls — Alpha Shapes 4.1 (OPLS)", "vadar15_richards — VADAR 1.5 Richards (sperimentale)", "explicit — Raggi espliciti da manifest"]).grid(row=1, column=1, sticky="ew")
+        ttk.Combobox(box, textvariable=self.mode, state="readonly", values=["pycasta_universal — PyCASTa Universal (baseline per elemento)", "alpha41_opls — Alpha Shapes 4.1 (OPLS)", "vadar15_richards — VADAR 1.5 Richards (sperimentale)", "explicit — Raggi espliciti da manifest", "castp_protor \u2014 ProtOr radii (CASTp-like; use probe 1.4)"]).grid(row=1, column=1, sticky="ew")
         labels = [("pdb", "PDB per calcolo / vista 3D"), ("manifest", "Manifest (solo raggi espliciti)"), ("radii", "JSON raggi (solo raggi espliciti)"), ("out", "Cartella output")]
         for row, (key, label) in enumerate(labels, 2):
             ttk.Label(box, text=label).grid(row=row, column=0, sticky="w", pady=6)
@@ -114,7 +114,7 @@ class CastWindow(tk.Tk):
                 raise ValueError("Raggi espliciti: la sonda non si applica, lasciare 0.")
             model = self.mode.get().split(" ")[0]
             radius_args = []
-            if model in ("pycasta_universal", "alpha41_opls", "vadar15_richards"):
+            if model in ("pycasta_universal", "alpha41_opls", "vadar15_richards", "castp_protor"):
                 probe = self.read_probe()
                 if probe is None:
                     return

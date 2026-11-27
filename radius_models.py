@@ -4,7 +4,7 @@ import json
 import math
 from pathlib import Path
 
-MODELS = ('pycasta_universal', 'alpha41_opls', 'vadar15_richards', 'explicit')
+MODELS = ('pycasta_universal', 'alpha41_opls', 'vadar15_richards', 'explicit', 'castp_protor')
 ALIASES = {'legacy_element': 'pycasta_universal'}
 LABELS = {'pycasta_universal': 'PyCASTa Universal (per-element baseline; not CAST)'}
 DEFAULT_PARAM = Path(r'C:\tmp\alphashape\alpha-4.1-extracted\alpha-4.1\volbl-utilities\param.dat')
@@ -119,6 +119,24 @@ def assign(model, ppdb, coordinates, pdb_path, legacy_values, param_file=None, r
                     assignments=assignments,status='experimental exact lookup; not yet compared with PDB2ALF 4.1',
                     documentation_date='FAQ prepared 1996-10-25; modified 1996-10-28; not a release date',
                     limitations='No terminal inference, no aliases, zero radii rejected; no CAST 1998 equivalence claim')
+    elif model == 'castp_protor':
+        from castp_radii import protor_radius
+        for col in ('alt_loc','insertion'):
+            if col in df and df[col].fillna('').astype(str).str.strip().ne('').any():
+                raise ValueError('Unvalidated input context: '+col)
+        base, assignments = [], []
+        for i, row in enumerate(df.to_dict('records')):
+            name = str(row['atom_name']).strip()
+            element = str(row.get('element_symbol','')).strip().upper() or name.lstrip('0123456789')[:1].upper()
+            if element in ('H','D'):
+                raise ValueError('castp_protor ignores hydrogens but the pipeline keeps every ATOM record: remove hydrogens from the PDB first')
+            radius = protor_radius(str(row['residue_name']), name, element)
+            base.append(radius)
+            assignments.append(dict(index=i,residue_name=str(row['residue_name']).strip(),atom_name=name,element=element,base_radius=radius))
+        meta.update(source='castp_radii.py (ProtOr table of CASTpFold; atom types assigned from residue/atom names by this project)',
+                    assignments=assignments,
+                    status='ProtOr radii; not certified equivalent to CASTp',
+                    limitations='Hydrogens rejected, only C/N/O/S supported, alt_loc/insertion rejected, ATOM records only')
     elif model == 'vadar15_richards':
         from vadar15_richards import assign_dataframe
         base, details = assign_dataframe(df)
