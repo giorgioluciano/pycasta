@@ -1,0 +1,72 @@
+# pycasta_cast: CASTp-style pocket measures (methods, validation, limits)
+
+Status: research code, 2026-11-27. Not certified equivalent to the 1998 CAST program or to the CASTp server.
+Target: reproduce CASTp 3.0 SA (solvent-accessible) pocket volume and area as closely as possible.
+
+## 1. Pipeline
+
+1. Radii: ProtOr radii (Tsai et al. 1999, as tabulated by CASTpFold) per atom type, plus the probe (1.4 A).
+   Types are assigned from residue and atom name (castp_radii.py); hydrogens ignored; ligand/HETATM not used.
+2. Exact backend (CGAL, EPECK): weighted (regular) triangulation, alpha complex K at alpha = 0.
+   Degenerate predicates are rejected; no symbolic perturbation.
+3. Regions (cast_alpha.py): tetrahedra not in K and not reachable from outside, connected through faces not in K.
+   Mouths: boundary triangles of a region that are not in K, grouped by shared non-K simplices.
+
+## 2. Measures (SA model, radii = base + probe)
+
+- Union volume/area (analytic_measures.py, analytic_union.py): inclusion-exclusion over the simplices of K,
+  sum of (-1)^dim of the exact volume/area of the intersection of the balls of each simplex.
+- Pocket free volume and lining area (analytic_polytope.py, analytic_geometric.py): the identity
+  1_U(x) = sum over K of (-1)^dim 1_{B_sigma}(x) holds pointwise, so for a tetrahedron R:
+  |U cap R| = sum (-1)^dim |B_sigma cap R| and the same for the sphere area inside R.
+  Free volume = |R| - |U cap R|; lining area = boundary of U inside R. All atoms count.
+- Mouth free area, SA (analytic_geometric.py): |triangle| - |U cap triangle| with the same identity in 2D.
+  Not comparable with the CASTp SA mouth area (definition not understood).
+- Mouth area/circumference, MS-like (analytic_mouth_ms.py), bare radii (r - probe), only the triangle's own
+  three atoms: area = triangle minus the union of its vertex disks; circumference = circle arcs bounding the
+  free region + uncovered parts of rim edges. APPROXIMATE: CASTp mouths are rounder (see section 4).
+- Variants kept for comparison: vertex-only (CAST-style) free volume and lining (analytic_pockets.py,
+  analytic_surface.py). They differ from the all-atom geometry by 10-38% and are NOT used as the result.
+
+## 3. Verification
+
+- Exact primitives: two-ball lens (closed form), solid angle of a vertex ball, large-ball limit; Monte Carlo
+  for 3-6 balls and for ball-tetrahedron/triangle intersections; full inclusion-exclusion unions.
+- 1FKF, legacy per-element radii: union volume 20414 A^3 and area 5963 A^2, z = -0.63 / -0.17 vs Monte Carlo.
+- Per-region exact free volume and lining area vs independent Monte Carlo (all atoms): |z| <= 2.2.
+- Runs are deterministic (identical numbers across repeated runs).
+- Tests: python -m unittest discover -s . -p "test*.py"
+
+## 4. Comparison with CASTp (1FKF, ProtOr radii, probe 1.4; CASTp values from the server output)
+
+7 regions, 5 mouths, mouth triangle counts 14/4/5/1/1: identical to CASTp.
+
+| CASTp pocket | Vol SA (CASTp / ours) A^3 | Area SA (CASTp / ours) A^2 |
+|---|---|---|
+| 1 | 74.053 / 74.338 | 105.898 / 105.01 |
+| 4 (cavity) | 1.529 / 1.529 | 10.602 / 10.60 |
+| 3 | 2.298 / 2.312 | 9.325 / 8.60 |
+| 2 | 2.600 / 2.529 | 6.780 / 6.77 |
+| 5 | 0.104 / 0.104 | 1.361 / 1.36 |
+| 6 (cavity) | 0.058 / 0.054 | 1.306 / 1.20 |
+| 7 | 0.001 / 0.000 | 0.063 / 0.06 |
+
+The pairing of pockets is by class, volume order and triangle counts; the CASTp table was read from a
+concatenated text (trailing zeros of some columns may be lost).
+MS mouth (ours vs CASTp): area +8..19%, circumference +13..40%; CASTp mouth shapes are rounder.
+
+## 5. Known limits
+
+- One protein tested (1FKF). Radii types are assigned by our own residue/atom table.
+- Mouth area/circumference (SA and MS) do not reproduce CASTp; the CASTp definition is not documented in the
+  sources consulted. They are reported as approximate.
+- Pocket merging rule for tetrahedra sharing only an edge (flow to different sinks) is not audited.
+- Only alpha = 0 is supported; molecular-surface (MS) pocket volume/area are not implemented.
+- physical_analytic_measures_computed stays false in results.json until the measures are integrated.
+
+## 6. Reproduce
+
+    python castp_radii.py --pdb 1fkf.pdb --manifest manifest.json --probe 1.4 --out radii.json --manifest-out manifest_protor.json
+    python app.py radii manifest.json --radii-file radii.json --samples 0 --out out
+    python analytic_geometric.py out/.../cast_complex_all_dims.json manifest_protor.json out/.../results.json
+    python analytic_mouth_ms.py manifest_protor.json out/.../results.json --probe 1.4
