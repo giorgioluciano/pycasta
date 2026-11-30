@@ -64,12 +64,12 @@ def dca_rank(order, dists, threshold):
     return None
 
 
-def evaluate_run(pdb_text, complex_path, manifest_path, results_path, threshold=4.0, min_atoms=6, classes=("pocket", "cavity")):
+def evaluate_run(pdb_text, complex_path, manifest_path, results_path, threshold=4.0, min_atoms=6, classes=None):
     ligands = parse_ligands(pdb_text, min_atoms)
     cells = np.asarray(json.loads(Path(complex_path).read_text(encoding="utf-8-sig"))["cells_idx"], int)
     xyz = np.asarray(json.loads(Path(manifest_path).read_text(encoding="utf-8-sig"))["coordinates"], float)
     regions = [r for r in json.loads(Path(results_path).read_text(encoding="utf-8-sig"))["regions"]
-               if r.get("classification") in classes and len(r.get("tetra_indices", [])) > 0]
+               if (classes is None or r.get("classification") in classes) and len(r.get("tetra_indices", [])) > 0]
     pockets = []
     for r in regions:
         center, vol = region_stats(cells, xyz, r)
@@ -161,7 +161,7 @@ def summarize(ligand_rows, run_rows, ks=(1, 3, 5)):
 
 def collect_pdbs(args):
     pdbs = []
-    if args.pdb_dir:
+    if args.pdb_dir and not args.list:
         pdbs += sorted(Path(args.pdb_dir).glob("*.pdb"))
     if args.list:
         for line in Path(args.list).read_text(encoding="utf-8-sig").splitlines():
@@ -191,6 +191,7 @@ def main(argv=None):
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--clean", action="store_true", help="run on a cleaned copy: first model, one conformation, no hydrogens")
+    ap.add_argument("--classes", default="all", help="comma-separated region classes to score (e.g. pocket,cavity) or all")
     args = ap.parse_args(argv)
     if not args.pdb_dir and not args.list:
         ap.error("give --pdb-dir and/or --list")
@@ -212,7 +213,8 @@ def main(argv=None):
             ligs = None
             if st["status"] == "ok":
                 try:
-                    ev = evaluate_run(text, st["complex"], st["manifest"], st["results"], args.threshold, args.min_ligand_atoms)
+                    ev = evaluate_run(text, st["complex"], st["manifest"], st["results"], args.threshold, args.min_ligand_atoms,
+                                  None if args.classes == "all" else tuple(args.classes.split(",")))
                     row["n_regions"] = ev["n_regions"]
                     ligs = ev["ligands"]
                 except (OSError, ValueError, KeyError) as exc:
