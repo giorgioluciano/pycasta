@@ -75,3 +75,9 @@ MS mouth (ours vs CASTp): area +8..19%, circumference +13..40%; CASTp mouth shap
 `castp_protor_se` is `castp_protor` plus one documented normalization. An atom named `SE` with element `SE` in a residue named `MET` (selenomethionine deposited as ATOM records, as in part of COACH420) is assigned element `S` for the radius lookup only. It receives the ProtOr default radius for sulfur (1.77 A), the same as methionine sulfur. Coordinates are unchanged. `SE` in any other residue is still rejected, and each assignment records `normalized_from: SE`.
 
 This is a project decision, not a statement about CASTp behaviour: the model remains not certified equivalent to CASTp. Phosphorus (for example phosphorylated THR/SER written as ATOM records) has no radius in the table and is still rejected; in COACH420 this affects 4 of 420 proteins (1h1pa, 1h1sa, 1ydse, 1ydte). `castp_protor` is unchanged and keeps rejecting every element other than C, N, O, S.
+
+## Limiti noti su COACH420 (castp_protor_se)
+
+- Il modello rifiuta elementi diversi da C, N, O, S. Il selenio della selenometionina e' trattato come zolfo (`castp_protor_se`).
+- Quattro strutture contengono residui fosforilati (atomo P sotto THR/SER) e falliscono: 1h1pa (pThr161), 1h1sa (pThr161), 1ydse (pThr183, pSer324), 1ydte (pThr183, pSer324). I loro 4 ligandi sono contati come mancati (4 su 653, 0,6 %).
+- Nessun raggio e' stato inventato per il fosforo: non esiste una fonte CASTp verificata per questo valore.
