@@ -98,3 +98,17 @@ This is a project decision, not a statement about CASTp behaviour: the model rem
 - Criterio sul contatto (almeno un atomo del ligando entro 4,0 A da un atomo di tasca; piu' permissivo): top-1 75,0 %, top-3 93,8 %, top-5 95,8 %.
 - Clone castp_protor_se (DCA dal centro regione): top-1 56,3 %, top-3 83,3 %, top-5 83,3 %. Differenza dal centroide di CASTp: una struttura per soglia.
 - Dettaglio per struttura: docs/castp_real_huang48.csv. I criteri non coincidono con il PPc della pubblicazione originale.
+
+## Huang-Schroeder 48 bound: criterio sul contatto
+
+Modello `castp_protor_se`, sonda 1,4 A, ligandi con almeno 6 atomi pesanti, 48/48 strutture. Script: `eval_contact.py`.
+
+| Criterio | Top-1 | Top-3 | Top-5 |
+|---|---|---|---|
+| DCA 4 A dal centro, `support` | 27/48 (56,2%) | 40/48 (83,3%) | 40/48 (83,3%) |
+| Contatto atomico 4 A, `support` | 34/48 (70,8%) | 46/48 (95,8%) | 46/48 (95,8%) |
+| Contatto atomico 4 A, `tetvol` | 33/48 (68,8%) | 45/48 (93,8%) | 46/48 (95,8%) |
+
+Casi non al primo posto col contatto: 12 al rango 2 o 3, 1blh al rango 14 (sito frammentato in regioni minuscole), 2pk4 senza regione a contatto (la piu vicina ha il centro a 8,4 A). In 1ulb il ligando sta in un connettore da 204 tetraedri il cui centro supera i 4 A: il DCA sul centro lo penalizza.
+
+Limiti: set bound usato per mettere a punto il clone, nessuna verifica indipendente. Il contatto sugli atomi di rivestimento non e certificato come equivalente a quello di CASTp.
