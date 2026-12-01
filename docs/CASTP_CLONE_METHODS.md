@@ -90,3 +90,11 @@ This is a project decision, not a statement about CASTp behaviour: the model rem
 - Valutazione: `batch_pycasta.py --radius-model castp_protor_se --probe 1.4 --clean`, DCA dal centro di ogni regione (tutte le classi), soglia 4,0 A.
 - Risultato: top-1 56,3 %, top-3 83,3 %, top-5 83,3 % (48 ligandi); 42/48 con almeno una regione entro 4 A. Nessuna ottimizzazione su questo set.
 - Non e' il criterio PPc sulle tasche del set originale: il confronto con i valori pubblicati di CAST (67 % e 83 %) e' indicativo.
+
+## Confronto con CASTpFold reale sulle 48 bound
+
+- CASTpFold (https://cfold.bme.uic.edu/castpfold/) eseguito il 2026-12-01 su 48 recettori senza HETATM (stessi file del clone). Valutazione con `castp_eval48.py`, tasche ordinate per indice (verificato: segue Vol_sa in tutte le 48).
+- Criterio sul centroide (centroide degli atomi della tasca, soglia 4,0 A): top-1 58,3 %, top-3 81,2 %, top-5 83,3 %.
+- Criterio sul contatto (almeno un atomo del ligando entro 4,0 A da un atomo di tasca; piu' permissivo): top-1 75,0 %, top-3 93,8 %, top-5 95,8 %.
+- Clone castp_protor_se (DCA dal centro regione): top-1 56,3 %, top-3 83,3 %, top-5 83,3 %. Differenza dal centroide di CASTp: una struttura per soglia.
+- Dettaglio per struttura: docs/castp_real_huang48.csv. I criteri non coincidono con il PPc della pubblicazione originale.
