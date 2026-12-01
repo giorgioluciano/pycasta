@@ -112,3 +112,17 @@ Modello `castp_protor_se`, sonda 1,4 A, ligandi con almeno 6 atomi pesanti, 48/4
 Casi non al primo posto col contatto: 12 al rango 2 o 3, 1blh al rango 14 (sito frammentato in regioni minuscole), 2pk4 senza regione a contatto (la piu vicina ha il centro a 8,4 A). In 1ulb il ligando sta in un connettore da 204 tetraedri il cui centro supera i 4 A: il DCA sul centro lo penalizza.
 
 Limiti: set bound usato per mettere a punto il clone, nessuna verifica indipendente. Il contatto sugli atomi di rivestimento non e certificato come equivalente a quello di CASTp.
+
+## Huang-Schroeder 48 unbound
+
+Preparazione: `prep_huang48_unbound.py` sovrappone i Calpha identici (allineamento di sequenza per catena, Kabsch, esclusione degli scostamenti oltre 3 A) della proteina bound a quella unbound e porta il ligando bound nel sistema di coordinate dell'unbound. 47 coppie su 48: 3mth/6ins esclusa (nessuna sovrapposizione coerente, forte cambio conformazionale). Modello `castp_protor_se`, sonda 1,4 A, ligandi con almeno 6 atomi pesanti.
+
+| Criterio | Top-1 | Top-3 | Top-5 |
+|---|---|---|---|
+| DCA 4 A dal centro, `support` | 29/47 (61,7%) | 37/47 (78,7%) | 41/47 (87,2%) |
+| Contatto 4 A, `support` | 33/47 (70,2%) | 41/47 (87,2%) | 45/47 (95,7%) |
+| Contatto 4 A, `tetvol` | 34/47 (72,3%) | 40/47 (85,1%) | 45/47 (95,7%) |
+
+Stesse 47 strutture sul bound (contatto, `support`): 34/47 (72,3%), 45/47 (95,7%), 45/47 (95,7%). Dalle 47 coppie: 30 con rango invariato, 8 migliorano, 9 peggiorano (1mtw 1->7, 1pdz 1->5, 1hyt 1->4).
+
+Limiti: il ligando unbound e il ligando bound portato per sovrapposizione (RMSD Calpha 0,14-1,39 A), non una posizione sperimentale. Il clone e stato messo a punto sul set bound.
