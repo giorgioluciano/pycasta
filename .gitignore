@@ -7,3 +7,4 @@ data/
 *.zip
 *.npz
 inventory_*.txt
+output_batch/
