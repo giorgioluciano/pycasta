@@ -9,7 +9,7 @@ def rk(v):
     return int(v) if v not in ("", None, "None") else None
 
 
-cols = {"contatto": ("contact_support", "rank_atom_contact"), "centroide": ("dca_support", "rank_centroid"), "contatto-vol": ("contact_tetvol", "rank_atom_contact"), "centroide-vol": ("dca_tetvol", "rank_centroid")}
+cols = {"contatto": ("contact_support", "rank_atom_contact"), "centroide": ("dca_support", "rank_centroid"), "contatto-vol": ("contact_tetvol", "rank_atom_contact"), "centroide-vol": ("dca_tetvol", "rank_centroid"), "contatto-an": ("contact_analytic", "rank_atom_contact"), "centroide-an": ("dca_analytic", "rank_centroid")}
 print("strutture comuni:", len(common))
 for name, (a, b) in cols.items():
     for label, d, col in (("clone", cl, a), ("CASTp", ca, b)):
