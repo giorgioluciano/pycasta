@@ -126,3 +126,27 @@ Preparazione: `prep_huang48_unbound.py` sovrappone i Calpha identici (allineamen
 Stesse 47 strutture sul bound (contatto, `support`): 34/47 (72,3%), 45/47 (95,7%), 45/47 (95,7%). Dalle 47 coppie: 30 con rango invariato, 8 migliorano, 9 peggiorano (1mtw 1->7, 1pdz 1->5, 1hyt 1->4).
 
 Limiti: il ligando unbound e il ligando bound portato per sovrapposizione (RMSD Calpha 0,14-1,39 A), non una posizione sperimentale. Il clone e stato messo a punto sul set bound.
+
+## CASTpFold real vs clone, Huang-Schroeder 47 unbound
+
+Unbound set: 47 receptors (3mth/6ins excluded: unreliable alignment, 1 inlier of 49 within 3 A). The ligand is the bound ligand transferred by superposition, not an experimental position. CASTp real results (47/47 matched) are in `docs/castp_real_huang47_unbound.csv`; evaluation script `castp_eval48.py`.
+
+Contact criterion (4 A from any pocket atom), top-1 / top-3 / top-5:
+
+| Method | Top-1 | Top-3 | Top-5 |
+|---|---|---|---|
+| CASTp real | 31/47 | 44/47 | 47/47 |
+| Clone, support ranking | 33/47 | 41/47 | 45/47 |
+| Clone, tetvol ranking | 34/47 | 40/47 | 45/47 |
+| Clone, analytic ranking | 31/47 | 45/47 | 47/47 |
+
+DCA criterion (4 A from pocket centroid):
+
+| Method | Top-1 | Top-3 | Top-5 |
+|---|---|---|---|
+| CASTp real | 27/47 | 40/47 | 42/47 |
+| Clone, support ranking | 29/47 | 37/47 | 41/47 |
+| Clone, tetvol ranking | 30/47 | 36/47 | 41/47 |
+| Clone, analytic ranking | 27/47 | 41/47 | 42/47 |
+
+Caveats: differences are 1-3 structures out of 47 and not distinguishable from noise. The analytic ranking was introduced after seeing the results, so this is not an independent validation. The clone is experimental and not certified equivalent to CASTp.
