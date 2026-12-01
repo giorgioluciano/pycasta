@@ -81,3 +81,12 @@ This is a project decision, not a statement about CASTp behaviour: the model rem
 - Il modello rifiuta elementi diversi da C, N, O, S. Il selenio della selenometionina e' trattato come zolfo (`castp_protor_se`).
 - Quattro strutture contengono residui fosforilati (atomo P sotto THR/SER) e falliscono: 1h1pa (pThr161), 1h1sa (pThr161), 1ydse (pThr183, pSer324), 1ydte (pThr183, pSer324). I loro 4 ligandi sono contati come mancati (4 su 653, 0,6 %).
 - Nessun raggio e' stato inventato per il fosforo: non esiste una fonte CASTp verificata per questo valore.
+
+## Benchmark Huang-Schroeder (48 strutture bound), castp_protor_se
+
+- Strutture: 48 complessi bound (codici dalla Tabella 1 di MSPocket), scaricati da RCSB; preparazione con `prep_huang48.py`.
+- Recettore: catene ATOM con almeno un atomo a 4,0 A o meno dal ligando; niente acqua, ioni, idrogeni, altri HETATM; una conformazione (altloc vuoto o A); primo modello.
+- Ligando: una sola copia (catena con ID piu' basso). 1apu e 1pso: tutta la catena I. 1ida: 0PO. 2tmn: 0FA. 4phv: solo il residuo B100 (due orientazioni di VAC).
+- Valutazione: `batch_pycasta.py --radius-model castp_protor_se --probe 1.4 --clean`, DCA dal centro di ogni regione (tutte le classi), soglia 4,0 A.
+- Risultato: top-1 56,3 %, top-3 83,3 %, top-5 83,3 % (48 ligandi); 42/48 con almeno una regione entro 4 A. Nessuna ottimizzazione su questo set.
+- Non e' il criterio PPc sulle tasche del set originale: il confronto con i valori pubblicati di CAST (67 % e 83 %) e' indicativo.
