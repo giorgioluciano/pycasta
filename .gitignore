@@ -1,4 +1,4 @@
-# Byte-compiled / optimized / DLL files
+﻿# Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
 *$py.class
@@ -97,3 +97,13 @@ config.yaml
 /data/*
 !/data/reference/
 !/data/cast_historical/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+output_isolated_tests/
+runs/
+data/
+*.zip
+*.npz
+inventory_*.txt
+output_batch/

@@ -1,1 +1,4 @@
-* text=auto
+﻿* text=auto
+# Files whose SHA-256 is recorded in results: never convert line endings
+vadar15_richards_data.json -text
+vadar14_1fkf_reference.json -text
