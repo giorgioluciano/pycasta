@@ -1,36 +1,22 @@
 [build-system]
-requires = ["setuptools>=61.0", "wheel"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "pycasta"
-version = "1.0.8"
-description = "PyCAST: Pocket detection and validation in proteins"
-authors = [
-    { name="Giorgio", email="giorgio@gmail.com" }
-]
-license = {text = "MIT"}
-readme = "README.md"
-requires-python = ">=3.8"
-
-dependencies = [
-    "numpy",
-    "scipy",
-    "pandas",
-    "matplotlib",
-    "biopython",
-    "scikit-learn",
-    "tabulate",
-    "plyfile",
-    "trimesh",
-    "openpyxl"
-]
+name = "pycasta2"
+version = "0.1.0"
+description = "Local pocket analysis of PDB structures: an alternative to CASTp, using an exact weighted alpha complex"
+requires-python = ">=3.10"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+dependencies = ["numpy", "scipy", "biopandas"]
 
 [project.scripts]
-pycast-run = "pycasta.run_analysis:main"
-
-[tool.setuptools]
-package-dir = {"" = "src"}
+pycasta2 = "pycasta2.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+include = ["pycasta2*"]
+
+[tool.setuptools.package-data]
+pycasta2 = ["*.json"]
