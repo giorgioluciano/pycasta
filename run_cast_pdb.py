@@ -32,7 +32,7 @@ def main():
         parser.error("Place this runner next to cast_alpha.py")
     if not a.pdb.is_file() or not math.isfinite(a.alpha_squared) or a.samples < 0 or a.samples == 1:
         parser.error("Need an existing PDB, finite alpha_squared and samples=0 or >=2")
-    from pycasta.utils.preprocessing_utils import load_and_separate_pdb, calculate_atomic_radii
+    from pdbio import load_and_separate_pdb, calculate_atomic_radii
     import pocketlab.core as core
     import numpy as np
     coord, ligand, _, ppdb = load_and_separate_pdb(str(a.pdb.resolve()))

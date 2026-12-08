@@ -60,7 +60,7 @@ def lookup_records(records, table):
 
 def _legacy_table():
     try:
-        from pycasta.atomic_radii import ATOMIC_RADII_DICT, DEFAULT_RADIUS
+        from pdbio import ATOMIC_RADII_DICT, DEFAULT_RADIUS
     except ImportError:
         return None, None
     return dict(ATOMIC_RADII_DICT), DEFAULT_RADIUS
