@@ -4,7 +4,7 @@ import json
 import math
 from pathlib import Path
 
-MODELS = ('pycasta_universal', 'alpha41_opls', 'vadar15_richards', 'explicit', 'castp_protor', 'castp_protor_se')
+MODELS = ('pycasta_universal', 'alpha41_opls', 'vadar15_richards', 'explicit', 'castp_protor', 'castp_protor_se', 'castp_protor_se_p')
 ALIASES = {'legacy_element': 'pycasta_universal'}
 LABELS = {'pycasta_universal': 'PyCASTa Universal (per-element baseline; not CAST)'}
 DEFAULT_PARAM = Path(r'C:\tmp\alphashape\alpha-4.1-extracted\alpha-4.1\volbl-utilities\param.dat')
@@ -119,7 +119,7 @@ def assign(model, ppdb, coordinates, pdb_path, legacy_values, param_file=None, r
                     assignments=assignments,status='experimental exact lookup; not yet compared with PDB2ALF 4.1',
                     documentation_date='FAQ prepared 1996-10-25; modified 1996-10-28; not a release date',
                     limitations='No terminal inference, no aliases, zero radii rejected; no CAST 1998 equivalence claim')
-    elif model in ('castp_protor', 'castp_protor_se'):
+    elif model in ('castp_protor', 'castp_protor_se', 'castp_protor_se_p'):
         from castp_radii import protor_radius
         for col in ('alt_loc','insertion'):
             if col in df and df[col].fillna('').astype(str).str.strip().ne('').any():
@@ -131,15 +131,15 @@ def assign(model, ppdb, coordinates, pdb_path, legacy_values, param_file=None, r
             if element in ('H','D'):
                 raise ValueError('castp_protor ignores hydrogens but the pipeline keeps every ATOM record: remove hydrogens from the PDB first')
             normalized = None
-            if model == 'castp_protor_se' and element == 'SE' and name == 'SE' and str(row['residue_name']).strip() == 'MET':
+            if model in ('castp_protor_se', 'castp_protor_se_p') and element == 'SE' and name == 'SE' and str(row['residue_name']).strip() == 'MET':
                 element, normalized = 'S', 'SE'
-            radius = protor_radius(str(row['residue_name']), name, element)
+            radius = protor_radius(str(row['residue_name']), name, element, allow_p=(model == 'castp_protor_se_p'))
             base.append(radius)
             assignments.append(dict(index=i,residue_name=str(row['residue_name']).strip(),atom_name=name,element=element,base_radius=radius,normalized_from=normalized))
         meta.update(source='castp_radii.py (ProtOr table of CASTpFold; atom types assigned from residue/atom names by this project)',
                     assignments=assignments,
-                    status='ProtOr radii; not certified equivalent to CASTp' + ('; SE atom of MET treated as S' if model == 'castp_protor_se' else ''),
-                    limitations='Hydrogens rejected, only C/N/O/S supported, alt_loc/insertion rejected, ATOM records only')
+                    status='ProtOr radii; not certified equivalent to CASTp' + ('; SE atom of MET treated as S' if model != 'castp_protor' else '') + ('; P atoms 1.82 A (NucProt P4H0u)' if model == 'castp_protor_se_p' else ''),
+                    limitations='Hydrogens rejected, only C/N/O/S supported' + (' plus P' if model == 'castp_protor_se_p' else '') + ', alt_loc/insertion rejected, ATOM records only')
     elif model == 'vadar15_richards':
         from vadar15_richards import assign_dataframe
         base, details = assign_dataframe(df)

@@ -13,6 +13,7 @@ import sys
 from pathlib import Path
 
 ELEMENT_DEFAULT = {"C": 1.88, "N": 1.64, "O": 1.42, "S": 1.77}
+P_RADIUS = 1.82  # NucProt atom-defs P4H0u; only used when allow_p=True
 
 C_SP2_NO_H = {  # C3H0, 1.61
     ("*", "C"), ("ARG", "CZ"), ("ASN", "CG"), ("ASP", "CG"), ("GLN", "CD"), ("GLU", "CD"), ("HIS", "CG"),
@@ -26,8 +27,10 @@ C_SP2_ONE_H = {  # C3H1, 1.76
 O_HYDROXYL = {("SER", "OG"), ("THR", "OG1"), ("TYR", "OH")}  # O2H1, 1.46
 
 
-def protor_radius(resname, atomname, element):
+def protor_radius(resname, atomname, element, allow_p=False):
     element = element.strip().upper()
+    if element == "P" and allow_p:
+        return P_RADIUS
     if element not in ELEMENT_DEFAULT:
         raise ValueError("unsupported element %r" % element)
     key, generic = (resname.strip(), atomname.strip()), ("*", atomname.strip())
