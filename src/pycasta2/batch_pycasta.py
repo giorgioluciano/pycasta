@@ -1,6 +1,6 @@
 """Batch runner and ligand-based evaluation for the new PyCASTa pipeline.
 
-For each PDB: run app.py pdb (resumable), optionally analytic_report.py, then score every pocket/cavity region against
+For each PDB: run pycasta2.run_cast_pdb (resumable), optionally analytic_report.py, then score every pocket/cavity region against
 the ligands found in the PDB file itself (HETATM groups): DCA = distance between the region centre and the closest
 ligand atom (hit if <= threshold). Rankings compared: results.json order ("support"), sum of Delaunay tetrahedron
 volumes ("tetvol", same formula as the old pycasta) and, when analytic_measures.json exists, exact free volume.
@@ -16,7 +16,6 @@ from pathlib import Path
 
 import numpy as np
 
-HERE = Path(__file__).resolve().parent
 WATER = {"HOH", "WAT", "DOD", "H2O"}
 MODIFIED = {"MSE", "SEP", "TPO", "PTR", "CSO", "HYP", "MLY", "KCX", "LLP", "CME", "CSD", "PCA", "OCS", "SMC", "TPQ"}
 ADDITIVES = {"SO4", "PO4", "GOL", "EDO", "PEG", "PGE", "PG4", "ACT", "ACE", "FMT", "DMS", "TRS", "MES", "EPE", "CIT",
@@ -113,13 +112,13 @@ def run_one(pdb, outroot, opts, runner=subprocess.run):
     status = {"pdb": pdb.stem.lower(), "stamp": stamp, "status": "ok", "error": "", "measures_error": ""}
     target = pdb
     if opts.get("clean"):
-        from pdb_clean import clean_pdb_text
+        from pycasta2.pdb_clean import clean_pdb_text
         target = pdir / (pdb.stem.lower() + "_clean.pdb")
         target.write_text(clean_pdb_text(pdb.read_text(encoding="utf-8", errors="replace")), encoding="utf-8")
-    cmd = [opts["python"], str(HERE / "app.py"), "pdb", str(target), "--alpha-squared", "0", "--radius-model",
+    cmd = [opts["python"], "-m", "pycasta2.run_cast_pdb", str(target), "--alpha-squared", "0", "--radius-model",
            opts["radius_model"], "--probe-radius", str(opts["probe"]), "--samples", "0", "--out", str(pdir)]
     try:
-        proc = runner(cmd, cwd=str(HERE), capture_output=True, text=True, timeout=opts["timeout"])
+        proc = runner(cmd, capture_output=True, text=True, timeout=opts["timeout"])
         if proc.returncode != 0:
             status.update(status="failed", error=((proc.stderr or "") + (proc.stdout or ""))[-600:].strip())
     except subprocess.TimeoutExpired:
@@ -129,9 +128,9 @@ def run_one(pdb, outroot, opts, runner=subprocess.run):
             cx, manifest, results = locate(pdir)
             status.update(complex=str(cx), manifest=str(manifest), results=str(results))
             if opts["measures"] == "all":
-                m = runner([opts["python"], str(HERE / "analytic_report.py"), str(cx), str(manifest), str(results),
+                m = runner([opts["python"], "-m", "pycasta2.analytic_report", str(cx), str(manifest), str(results),
                             "--probe", str(opts["probe"]), "--workers", str(opts["workers"])],
-                           cwd=str(HERE), capture_output=True, text=True, timeout=opts["timeout"])
+                           capture_output=True, text=True, timeout=opts["timeout"])
                 if m.returncode != 0:
                     status["measures_error"] = ((m.stderr or "") + (m.stdout or ""))[-600:].strip()
         except subprocess.TimeoutExpired:

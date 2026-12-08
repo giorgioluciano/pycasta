@@ -15,8 +15,8 @@ from pathlib import Path
 
 import numpy as np
 
-from analytic_geometric import mouth_geometric, region_geometric
-from analytic_mouth_ms import mouth_ms
+from pycasta2.analytic_geometric import mouth_geometric, region_geometric
+from pycasta2.analytic_mouth_ms import mouth_ms
 
 SCHEMA = "analytic-measures-v1"
 NOTES = [
@@ -68,8 +68,8 @@ def report_from_data(cells, K, xyz, radii, probe, regions, meta=None, workers=1)
 
 
 def _load(complex_path, manifest_path):
-    import cast_alpha
-    from analytic_union import check_export
+    from pycasta2 import cast_alpha
+    from pycasta2.analytic_union import check_export
     g, m = cast_alpha.load(complex_path), cast_alpha.load(manifest_path)
     check_export(g, m)
     _, K = cast_alpha.alpha_sets(g)

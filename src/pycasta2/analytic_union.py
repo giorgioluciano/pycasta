@@ -15,7 +15,7 @@ from pathlib import Path
 
 import numpy as np
 
-from analytic_measures import ball_intersection
+from pycasta2.analytic_measures import ball_intersection
 
 
 def lens(ri, rj, d):
@@ -119,7 +119,7 @@ def check_export(g, m):
 
 
 def load_inputs(complex_path, manifest_path):
-    import cast_alpha
+    from pycasta2 import cast_alpha
     g = cast_alpha.load(complex_path)
     m = cast_alpha.load(manifest_path)
     check_export(g, m)
