@@ -1,0 +1,160 @@
+{
+ "source": "NucProt/ProtOr parameter files, Gerstein lab archive (atom-defs, resi-defs, protor.atom-vols), pasted by user 2026-12-07",
+ "types": {
+  "C3H0s": {
+   "radius": 1.61,
+   "bonded": 0.72,
+   "refined": true
+  },
+  "C3H0b": {
+   "radius": 1.61,
+   "bonded": 0.72,
+   "refined": true
+  },
+  "C3H1t": {
+   "radius": 1.76,
+   "bonded": 0.68,
+   "refined": true
+  },
+  "C3H1s": {
+   "radius": 1.76,
+   "bonded": 0.68,
+   "refined": true
+  },
+  "C3H1b": {
+   "radius": 1.76,
+   "bonded": 0.68,
+   "refined": true
+  },
+  "C3H2u": {
+   "radius": 1.76,
+   "bonded": 0.77,
+   "refined": false
+  },
+  "C4H1s": {
+   "radius": 1.88,
+   "bonded": 0.78,
+   "refined": true
+  },
+  "C4H1b": {
+   "radius": 1.88,
+   "bonded": 0.78,
+   "refined": true
+  },
+  "C4H2s": {
+   "radius": 1.88,
+   "bonded": 0.76,
+   "refined": true
+  },
+  "C4H2b": {
+   "radius": 1.88,
+   "bonded": 0.76,
+   "refined": true
+  },
+  "C4H3u": {
+   "radius": 1.88,
+   "bonded": 0.74,
+   "refined": true
+  },
+  "N2H0s": {
+   "radius": 1.64,
+   "bonded": 0.64,
+   "refined": true
+  },
+  "N2H0b": {
+   "radius": 1.64,
+   "bonded": 0.64,
+   "refined": true
+  },
+  "N3H0u": {
+   "radius": 1.64,
+   "bonded": 0.69,
+   "refined": true
+  },
+  "N3H1s": {
+   "radius": 1.64,
+   "bonded": 0.67,
+   "refined": true
+  },
+  "N3H1b": {
+   "radius": 1.64,
+   "bonded": 0.67,
+   "refined": true
+  },
+  "N3H2u": {
+   "radius": 1.64,
+   "bonded": 0.61,
+   "refined": true
+  },
+  "N4H3u": {
+   "radius": 1.64,
+   "bonded": 0.73,
+   "refined": true
+  },
+  "O1H0u": {
+   "radius": 1.42,
+   "bonded": 0.52,
+   "refined": true
+  },
+  "O2H0s": {
+   "radius": 1.5,
+   "bonded": 0.65,
+   "refined": true
+  },
+  "O2H0b": {
+   "radius": 1.62,
+   "bonded": 0.65,
+   "refined": true
+  },
+  "O2H1u": {
+   "radius": 1.46,
+   "bonded": 0.65,
+   "refined": true
+  },
+  "O2H2u": {
+   "radius": 1.46,
+   "bonded": 0.66,
+   "refined": false
+  },
+  "S2H0u": {
+   "radius": 1.77,
+   "bonded": 1.04,
+   "refined": true
+  },
+  "S2H1u": {
+   "radius": 1.77,
+   "bonded": 1.04,
+   "refined": true
+  },
+  "P4H0u": {
+   "radius": 1.82,
+   "bonded": 0.97,
+   "refined": true
+  },
+  "O1N3HH": {
+   "radius": 1.6,
+   "bonded": 0.68,
+   "refined": false
+  },
+  "Z2ION": {
+   "radius": 0.74,
+   "bonded": 0.74,
+   "refined": false
+  },
+  "FE": {
+   "radius": 1.7,
+   "bonded": 0.7,
+   "refined": false
+  },
+  "MGION": {
+   "radius": 1.59,
+   "bonded": 0.7,
+   "refined": false
+  },
+  "DEFAULT": {
+   "radius": 1.7,
+   "bonded": 0.77,
+   "refined": false
+  }
+ }
+}

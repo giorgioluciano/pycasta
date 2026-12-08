@@ -1,0 +1,4 @@
+pdb,status,seconds,error,measures_error,n_regions,n_ligands
+a,ok,1,,,5,1
+b,ok,1,,,5,2
+c,failed,1,x,,,1

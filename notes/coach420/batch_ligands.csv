@@ -1,0 +1,5 @@
+ligand,ligand_atoms,n_regions,min_dca_A,rank_support,rank_tetvol,pdb,run_status
+L1,9,5,1,1,2,a,ok
+L2,9,5,1,4,6,b,ok
+L3,9,5,1,,,b,ok
+L4,9,7,1,1,1,c,ok
