@@ -2,7 +2,7 @@
 Run from C:\github\pycasta:  python compare_protor_nucprot.py nucprot_protor_map.csv
 Reports pairs where the radii differ; does not modify anything."""
 import csv, sys
-from castp_radii import protor_radius
+from pycasta2.castp_radii import protor_radius
 
 path = sys.argv[1] if len(sys.argv) > 1 else "nucprot_protor_map.csv"
 rows = [r for r in csv.DictReader(open(path, newline="", encoding="utf-8")) if r["group"] == "protein"]

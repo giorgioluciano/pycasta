@@ -1,11 +1,11 @@
-﻿"""Diagnostic: which regions sit around each ligand (diagnostic tool)."""
+"""Diagnostic: which regions sit around each ligand (diagnostic tool)."""
 import json
 import sys
 from pathlib import Path
 
 import numpy as np
 
-import batch_pycasta as bp
+from pycasta2 import batch_pycasta as bp
 
 out_dir, pid, pdb = Path(sys.argv[1]), sys.argv[2], Path(sys.argv[3])
 st = json.loads((out_dir / pid / "batch_status.json").read_text(encoding="utf-8"))
