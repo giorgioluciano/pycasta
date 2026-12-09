@@ -52,7 +52,7 @@ class CastpProtorModelTests(unittest.TestCase):
     def test_matches_castp_radii_on_reference_pdb(self):
         pdb = Path(__file__).resolve().parent / "data" / "reference" / "1fkf_baseline" / "1fkf.pdb"
         try:
-            from pycasta.utils.preprocessing_utils import load_and_separate_pdb
+            from pycasta2.pdbio import load_and_separate_pdb
         except ImportError:
             self.skipTest("pycasta not importable")
         if not pdb.is_file():
