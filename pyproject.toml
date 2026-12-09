@@ -6,6 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "pycasta2"
 version = "0.1.0"
 description = "Local pocket analysis of PDB structures: an alternative to CASTp, using an exact weighted alpha complex"
+readme = "README.md"
 requires-python = ">=3.10"
 license = "GPL-3.0-or-later"
 license-files = ["LICENSE"]

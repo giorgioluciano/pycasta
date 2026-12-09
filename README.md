@@ -1,90 +1,90 @@
+# pycasta2
 
-# pycasta
+Local pocket analysis of protein structures: an alternative to CASTp that runs on
+your machine. `pycasta2` computes the exact weighted alpha complex of a PDB file,
+extracts the pockets and cavities, and reports their measures. It can analyze a
+single PDB file or a whole directory.
 
-A Python package for the detection and analysis of protein cavities.
+License: GPL-3.0-or-later.
 
----
+> The legacy `pycasta` 1.0.x package on PyPI is a different, MIT-licensed code base
+> and is not modified by this project.
 
-## Installation
+## Requirements
 
-To set up the dependencies for pycasta, you can use either pip (with requirements.txt) or conda (with environment.yml).
+- Python 3.10 or newer for `pycasta2` itself; the geometric backend needs 3.11 or
+  newer (3.12 is the reference environment).
+- `pocketlab`, the C++ backend (CGAL). It is installed separately: see
+  [docs/install_cgal.md](docs/install_cgal.md).
 
-### Using pip
+## Install
 
-Make sure you are in the root directory of the repository (where `requirements.txt` is located), then run:
+    pip install -e .
 
-```bash
-pip install -r requirements.txt
-```
+`pycasta2 run` and `pycasta2 batch` stop with an error message and exit code 2 if
+`pocketlab` is not installed.
 
-### Using conda (recommended for scientific workflows)
+## Usage
 
-Make sure you are in the root directory of the repository (where `environment.yml` is located), then run:
+Analyze one PDB file:
 
-```bash
-conda env create -f environment.yml
-conda activate pycasta-env
-```
+    pycasta2 run examples/1fkf.pdb --out out_1fkf
 
-> **Note:**  
-> Some dependencies such as `freesasa` and `pymol2` may require additional system libraries or specific installation steps, especially on Windows.  
-> If you encounter installation issues, please consult the official documentation of those packages.
+Analyze a directory of PDB files:
 
----
+    pycasta2 batch --pdb-dir pdbs --out out_batch
 
-## Quick Start
+Compute the exact analytic measures of a finished run (slow, optional):
 
-After installing the dependencies, you can run the included example analysis with:
+    pycasta2 measures COMPLEX MANIFEST RESULTS --workers 4
 
-```bash
-cd ./src/pycasta
-python run_analysis.py
-```
+Each run writes a complex file, `manifest.json` and a results file to `--out`.
 
-This will execute a demo analysis with the default settings.  
-Check the output and log messages for results or any errors.
+### Main options
 
----
+| Command | Option | Meaning |
+| --- | --- | --- |
+| `run` | `--radius-model` | `pycasta_universal`, `alpha41_opls`, `vadar15_richards`, `explicit`, `castp_protor`, `castp_protor_se`, `castp_protor_se_p`, `legacy_element` |
+| `run` | `--probe-radius` | probe radius added to the atomic radii |
+| `run` | `--radii-file`, `--param-file` | explicit radii (with `explicit`) or a parameter table |
+| `batch` | `--pdb-dir`, `--list` | directory of PDB files; optional list of codes or paths, one per line |
+| `batch` | `--radius-model`, `--probe` | same as for `run` |
+| `batch` | `--clean` | analyze a cleaned copy: first model, one conformation, no hydrogens |
+| `batch` | `--measures {none,all}` | `all` also runs the analytic measures (slow) |
+| `batch` | `--jobs`, `--workers`, `--timeout`, `--force`, `--limit` | parallelism, per-structure timeout, re-run finished entries, cap the number of structures |
+| `batch` | `--threshold`, `--min-ligand-atoms`, `--classes` | ligand-based evaluation settings |
 
-## Example Data
+Run `pycasta2 COMMAND --help` for the full list. The radius models are described in
+[docs/radius_models.md](docs/radius_models.md).
 
-A small example dataset is included in the `data/` directory for testing and demonstration purposes.
+## Benchmark: COACH420
 
-The `data/` folder contains three subdirectories:
+420 structures, 653 ligands. A ligand is counted as located when the centroid of a
+pocket lies within 4 A of one of its atoms (ligands with at least 6 atoms).
+Counts are Top-1 / Top-3 / Top-5 out of 653 ligands.
 
-- `bounded/` – for analysis of molecules in the **bound** state (paired analysis)
-- `unbounded/` – for analysis of molecules in the **unbound** state (paired analysis)
-- `tables/` – contains Excel files that map the correspondence between each bound and unbound molecule for paired analyses
+| Method | Top-1 | Top-3 | Top-5 |
+| --- | --- | --- | --- |
+| pycasta2 `tetvol` | 300 | 370 | 389 |
+| pycasta2 `support` | 298 | 366 | 389 |
+| CASTp `vol_ms` | 289 | 366 | 383 |
+| CASTp `area_ms` | 288 | 357 | 378 |
+| CASTp `area_sa` | 287 | 369 | 385 |
+| CASTp `id` (= `vol_sa`) | 283 | 368 | 388 |
 
-### Paired Analysis
+Radii fell back to the default for 211 of 932,967 atoms (0.023%) on the original
+PDB files. Four structures (`1h1pa`, `1h1sa`, `1ydse`, `1ydte`) were re-run with a
+patch and merged; the merged result covers all 420 structures and 653 ligands.
 
-If you want to perform a paired analysis (comparing bound and unbound forms),  
-you **must provide an Excel file** (for example: `mapping.xlsx`) inside the `tables/` directory.  
-This file should specify the correspondence between each bound and unbound molecule.
+The benchmark datasets are not part of this repository. The evaluation scripts are
+in [benchmarks/](benchmarks/); data download instructions will be published together
+with the article. The summary tables are in [notes/](notes/).
 
-The Excel file should contain at least two columns:
+## Repository layout
 
-| bound_molecule     | unbound_molecule   |
-|:------------------:|:-----------------:|
-| 1abc_bound.pdb     | 1abc_unbound.pdb  |
-| 2xyz_bound.pdb     | 2xyz_unbound.pdb  |
-| ...                | ...               |
-
-> **Place the mapping file inside the `tables/` directory.**
-
-### Single Analysis
-
-For a single-molecule analysis (not paired), simply use a structure where the heteroatom is already present.  
-You can place such files directly in the appropriate folder.
-
----
-
-Feel free to use or modify the example data to test different types of analyses.  
-For larger or custom datasets, please follow the same folder structure and file naming conventions.
-
----
-
-
-
-
-
+- `src/pycasta2/`: the package
+- `tests/`: unit and regression tests (`python -m pytest tests`)
+- `benchmarks/`: benchmark and evaluation scripts
+- `tools/`: maintenance and validation scripts
+- `docs/`: build guide, radius models, provenance of reference data
+- `examples/`: a small example structure
