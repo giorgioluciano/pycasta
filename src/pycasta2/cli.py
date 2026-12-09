@@ -13,6 +13,16 @@ The exact backend (pocketlab, CGAL) must be installed separately.
 """
 
 
+def _need_backend():
+    import importlib.util
+    if importlib.util.find_spec("pocketlab") is None:
+        print("pycasta2: the exact backend 'pocketlab' is not installed.\n"
+              "Get it from https://github.com/giorgioluciano/pocketlab (GPL-3.0-or-later; "
+              "needs CGAL to build).", file=sys.stderr)
+        return False
+    return True
+
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     if not argv or argv[0] in ("-h", "--help"):
@@ -23,6 +33,8 @@ def main(argv=None):
         from importlib.metadata import version
         print(version("pycasta2"))
         return 0
+    if cmd in ("run", "batch") and not _need_backend():
+        return 2
     if cmd == "run":
         from pycasta2 import run_cast_pdb
         sys.argv = ["pycasta2 run"] + rest
