@@ -1,4 +1,4 @@
-﻿"""Export per-region features and region-ligand distances from finished batch runs (read-only)."""
+"""Export per-region features and region-ligand distances from finished batch runs (read-only)."""
 import argparse
 import csv
 import hashlib
@@ -7,7 +7,7 @@ from pathlib import Path
 
 import numpy as np
 
-from batch_pycasta import parse_ligands, region_stats
+from pycasta2.batch_pycasta import parse_ligands, region_stats
 
 SALT = "pycasta-split-v1"
 

@@ -1,4 +1,4 @@
-﻿import unittest
+import unittest
 
 from export_regions import split_of
 

@@ -10,7 +10,7 @@ from types import SimpleNamespace
 import numpy as np
 
 from pycasta2 import batch_pycasta as bp
-import fetch_pdb as fp
+from pycasta2 import fetch_pdb as fp
 
 
 def het(serial, name, res, chain, seq, x, y, z, el):

@@ -9,7 +9,7 @@ from pathlib import Path
 
 import numpy as np
 
-import batch_pycasta as bp
+from pycasta2 import batch_pycasta as bp
 
 
 def read_centers(csv_path):

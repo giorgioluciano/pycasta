@@ -1,4 +1,4 @@
-﻿import csv, sys
+import csv, sys
 
 cl = {r["pdb"]: r for r in csv.DictReader(open(sys.argv[1]))}
 ca = {r["pdb"]: r for r in csv.DictReader(open(sys.argv[2]))}
