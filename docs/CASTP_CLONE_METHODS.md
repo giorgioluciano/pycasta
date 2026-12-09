@@ -1,6 +1,6 @@
 # pycasta_cast: CASTp-style pocket measures (methods, validation, limits)
 
-Status: research code, 2026-11-27. Not certified equivalent to the 1998 CAST program or to the CASTp server.
+Status: research code, 2026-11-27. PyCASTa follows the CASTp method as described in the literature (ProtOr radii, weighted alpha complex at alpha = 0, CASTp-style pocket and mouth definitions). The CASTp source code is not available, so equivalence cannot be certified; agreement with CASTp is established only empirically (sections 4 to 5 and the benchmarks below).
 Target: reproduce CASTp 3.0 SA (solvent-accessible) pocket volume and area as closely as possible.
 
 ## 1. Pipeline
@@ -57,9 +57,11 @@ MS mouth (ours vs CASTp): area +8..19%, circumference +13..40%; CASTp mouth shap
 
 ## 5. Known limits
 
-- One protein tested (1FKF). Radii types are assigned by our own residue/atom table.
-- Mouth area/circumference (SA and MS) do not reproduce CASTp; the CASTp definition is not documented in the
-  sources consulted. They are reported as approximate.
+- The CASTp source code is not available. This implementation follows the method as described in the literature, so equivalence to CASTp cannot be certified; agreement is established only empirically.
+- The region-by-region comparison with CASTp (section 4) covers one protein, 1FKF: pocket volumes agree within about 3%, SA areas differ by up to about 8%, and mouth area and circumference (MS-like) are approximate (area +8..19%, circumference +13..40%).
+- Pocket ranking was compared with CASTp/CASTpFold on COACH420 (420 structures, 653 ligands) and on the Huang-Schroeder set (48 bound, 47 unbound). On Huang-Schroeder the differences are 1-3 structures out of 47 and not distinguishable from noise.
+- The bound Huang-Schroeder set was used to tune the clone, and the analytic ranking was introduced after seeing the results; neither is an independent validation.
+- Mouth area/circumference (SA and MS) do not reproduce CASTp; the CASTp definition is not documented in the sources consulted.
 - Pocket merging rule for tetrahedra sharing only an edge (flow to different sinks) is not audited.
 - Only alpha = 0 is supported; molecular-surface (MS) pocket volume/area are not implemented.
 - physical_analytic_measures_computed stays false in results.json until the measures are integrated.
