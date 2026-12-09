@@ -25,8 +25,7 @@ Target: reproduce CASTp 3.0 SA (solvent-accessible) pocket volume and area as cl
 - Mouth area/circumference, MS-like (analytic_mouth_ms.py), bare radii (r - probe), only the triangle's own
   three atoms: area = triangle minus the union of its vertex disks; circumference = circle arcs bounding the
   free region + uncovered parts of rim edges. APPROXIMATE: CASTp mouths are rounder (see section 4).
-- Variants kept for comparison: vertex-only (CAST-style) free volume and lining (analytic_pockets.py,
-  analytic_surface.py). They differ from the all-atom geometry by 10-38% and are NOT used as the result.
+- Variants kept for comparison: vertex-only (CAST-style) free volume and lining (analytic_pockets.py). They differ from the all-atom geometry by 10-38% and are NOT used as the result.
 
 ## 3. Verification
 
@@ -35,7 +34,7 @@ Target: reproduce CASTp 3.0 SA (solvent-accessible) pocket volume and area as cl
 - 1FKF, legacy per-element radii: union volume 20414 A^3 and area 5963 A^2, z = -0.63 / -0.17 vs Monte Carlo.
 - Per-region exact free volume and lining area vs independent Monte Carlo (all atoms): |z| <= 2.2.
 - Runs are deterministic (identical numbers across repeated runs).
-- Tests: python -m unittest discover -s . -p "test*.py"
+- Tests: `python -m pytest tests`
 
 ## 4. Comparison with CASTp (1FKF, ProtOr radii, probe 1.4; CASTp values from the server output)
 
@@ -68,10 +67,11 @@ MS mouth (ours vs CASTp): area +8..19%, circumference +13..40%; CASTp mouth shap
 
 ## 6. Reproduce
 
-    python castp_radii.py --pdb 1fkf.pdb --manifest manifest.json --probe 1.4 --out radii.json --manifest-out manifest_protor.json
-    python app.py radii manifest.json --radii-file radii.json --samples 0 --out out
-    python analytic_geometric.py out/.../cast_complex_all_dims.json manifest_protor.json out/.../results.json
-    python analytic_mouth_ms.py manifest_protor.json out/.../results.json --probe 1.4
+    pycasta2 run examples/1fkf.pdb --out out_1fkf --radius-model castp_protor --probe-radius 1.4
+    pycasta2 measures COMPLEX MANIFEST RESULTS --probe 1.4 --workers 4
+
+`COMPLEX`, `MANIFEST` and `RESULTS` are the complex file, `manifest.json` and the results file that `run` writes to `--out`. The radii are assigned inside `run` from `--radius-model`; no separate radii file is needed. Tests: `python -m pytest tests`.
+
 ## castp_protor_se (selenomethionine input normalization)
 
 `castp_protor_se` is `castp_protor` plus one documented normalization. An atom named `SE` with element `SE` in a residue named `MET` (selenomethionine deposited as ATOM records, as in part of COACH420) is assigned element `S` for the radius lookup only. It receives the ProtOr default radius for sulfur (1.77 A), the same as methionine sulfur. Coordinates are unchanged. `SE` in any other residue is still rejected, and each assignment records `normalized_from: SE`.
