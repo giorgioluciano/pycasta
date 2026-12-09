@@ -73,8 +73,7 @@ Counts are Top-1 / Top-3 / Top-5 out of 653 ligands.
 | CASTp `id` (= `vol_sa`) | 283 | 368 | 388 |
 
 Radii fell back to the default for 211 of 932,967 atoms (0.023%) on the original
-PDB files. Four structures (`1h1pa`, `1h1sa`, `1ydse`, `1ydte`) were re-run with a
-patch and merged; the merged result covers all 420 structures and 653 ligands.
+PDB files. Four structures (`1h1pa`, `1h1sa`, `1ydse`, `1ydte`; phosphorylated residues) were re-run with `castp_protor_se_p` (P radius 1.82 A, NucProt P4H0u) and merged; the merged result covers all 420 structures and 653 ligands.
 
 The benchmark datasets are not part of this repository. The evaluation scripts are
 in [benchmarks/](benchmarks/); data download instructions will be published together

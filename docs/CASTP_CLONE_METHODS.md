@@ -74,13 +74,17 @@ MS mouth (ours vs CASTp): area +8..19%, circumference +13..40%; CASTp mouth shap
 
 `castp_protor_se` is `castp_protor` plus one documented normalization. An atom named `SE` with element `SE` in a residue named `MET` (selenomethionine deposited as ATOM records, as in part of COACH420) is assigned element `S` for the radius lookup only. It receives the ProtOr default radius for sulfur (1.77 A), the same as methionine sulfur. Coordinates are unchanged. `SE` in any other residue is still rejected, and each assignment records `normalized_from: SE`.
 
-This is a project decision, not a statement about CASTp behaviour: the model remains not certified equivalent to CASTp. Phosphorus (for example phosphorylated THR/SER written as ATOM records) has no radius in the table and is still rejected; in COACH420 this affects 4 of 420 proteins (1h1pa, 1h1sa, 1ydse, 1ydte). `castp_protor` is unchanged and keeps rejecting every element other than C, N, O, S.
+This is a project decision, not a statement about CASTp behaviour: the model remains not certified equivalent to CASTp. Phosphorus (for example phosphorylated THR/SER written as ATOM records) has no radius in the ProtOr table and is still rejected by `castp_protor_se`; in COACH420 this affects 4 of 420 proteins (1h1pa, 1h1sa, 1ydse, 1ydte), which are run with `castp_protor_se_p` (next section). `castp_protor` is unchanged and keeps rejecting every element other than C, N, O, S.
+
+## castp_protor_se_p (phosphorus patch)
+
+`castp_protor_se_p` is `castp_protor_se` plus one radius: P atoms receive 1.82 A (NucProt P4H0u). Phosphate oxygens keep their existing ProtOr radii. This is a project decision, not a statement about CASTp behaviour, and the model remains not certified equivalent to CASTp. In the COACH420 benchmark it is used only for the four proteins with phosphorylated residues; the other 416 use `castp_protor_se`. The patch run uses the same parameters (`--clean`), and `benchmarks/merge_batches.py` merges the two runs into the 420-structure result.
 
 ## Known limitations on COACH420 (castp_protor_se)
 
 - The model rejects elements other than C, N, O and S. The selenium of selenomethionine is treated as sulfur (`castp_protor_se`).
-- Four structures contain phosphorylated residues (a P atom under THR/SER) and fail: 1h1pa (pThr161), 1h1sa (pThr161), 1ydse (pThr183, pSer324), 1ydte (pThr183, pSer324). Their 4 ligands are counted as misses (4 of 653, 0.6%).
-- No radius was invented for phosphorus: there is no verified CASTp source for this value.
+- Four structures contain phosphorylated residues (a P atom under THR/SER) and are rejected by `castp_protor_se`: 1h1pa (pThr161), 1h1sa (pThr161), 1ydse (pThr183, pSer324), 1ydte (pThr183, pSer324). They are re-run with `castp_protor_se_p` and merged into the COACH420 result (420 structures, 653 ligands).
+- The phosphorus radius (1.82 A, NucProt P4H0u) is a project choice: there is no verified CASTp source for this value.
 
 ## Huang-Schroeder benchmark (48 bound structures), castp_protor_se
 
