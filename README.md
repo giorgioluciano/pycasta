@@ -85,5 +85,5 @@ with the article. The summary tables are in [notes/](notes/).
 - `tests/`: unit and regression tests (`python -m pytest tests`)
 - `benchmarks/`: benchmark and evaluation scripts
 - `tools/`: maintenance and validation scripts
-- `docs/`: build guide, radius models, provenance of reference data
+- `docs/`: build guide, radius models, [methods, validation and limits](docs/CASTP_CLONE_METHODS.md), CASTp comparison tables, provenance of reference data and of the build environment
 - `examples/`: a small example structure
