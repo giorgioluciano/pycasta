@@ -9,7 +9,7 @@ from types import SimpleNamespace
 
 import numpy as np
 
-import batch_pycasta as bp
+from pycasta2 import batch_pycasta as bp
 import fetch_pdb as fp
 
 
@@ -90,7 +90,7 @@ class RunOneTests(unittest.TestCase):
 
         def runner(cmd, **kw):
             calls.append(cmd)
-            if "app.py" in cmd[1]:
+            if "pycasta2.run_cast_pdb" in cmd:
                 write_run(Path(cmd[cmd.index("--out") + 1]), [5.0])
             return SimpleNamespace(returncode=0, stdout="", stderr="")
 
@@ -124,7 +124,7 @@ class RunOneTests(unittest.TestCase):
 
     def test_measures_failure_is_recorded_not_fatal(self):
         def runner(cmd, **kw):
-            if "app.py" in cmd[1]:
+            if "pycasta2.run_cast_pdb" in cmd:
                 write_run(Path(cmd[cmd.index("--out") + 1]), [5.0])
                 return SimpleNamespace(returncode=0, stdout="", stderr="")
             return SimpleNamespace(returncode=1, stdout="", stderr="measure error")

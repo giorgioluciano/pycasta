@@ -4,7 +4,7 @@ from types import SimpleNamespace
 
 import pandas as pd
 
-from radius_models import ALIASES, MODELS, assign
+from pycasta2.radius_models import ALIASES, MODELS, assign
 
 COLS = ["residue_name", "atom_name", "element_symbol", "x_coord", "y_coord", "z_coord", "alt_loc", "insertion"]
 
@@ -58,7 +58,7 @@ class CastpProtorModelTests(unittest.TestCase):
         if not pdb.is_file():
             self.skipTest("reference PDB missing")
         import numpy as np
-        from castp_radii import parse_atoms, protor_radius
+        from pycasta2.castp_radii import parse_atoms, protor_radius
         coord, _, _, ppdb = load_and_separate_pdb(str(pdb))
         coords = np.asarray(coord, dtype=float).tolist()
         eff, meta = assign("castp_protor", ppdb, coords, pdb, [], probe=1.4)

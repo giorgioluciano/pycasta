@@ -3,7 +3,7 @@ import unittest
 
 import numpy as np
 
-from analytic_lining_check import region_lining_mc, tetra_lining_mc, tetra_planes
+from pycasta2.analytic_lining_check import region_lining_mc, tetra_lining_mc, tetra_planes
 
 
 def solid_angle(a, b, c):

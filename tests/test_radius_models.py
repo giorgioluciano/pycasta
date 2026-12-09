@@ -2,7 +2,7 @@ import csv, json, tempfile, unittest
 from pathlib import Path
 from types import SimpleNamespace
 import pandas as pd
-from radius_models import load_param, lookup_records, assign
+from pycasta2.radius_models import load_param, lookup_records, assign
 
 class RadiusTests(unittest.TestCase):
     def temp(self,text):
@@ -36,7 +36,7 @@ class RadiusTests(unittest.TestCase):
         self.assertEqual(meta['base_atomic_radii'],f['atomic_radii'])
         self.assertEqual(values,[round(v+1.4,8) for v in f['atomic_radii']])
     def test_single_structure_model_removed(self):
-        from radius_models import MODELS
+        from pycasta2.radius_models import MODELS
         f,p=self.reference()
         self.assertNotIn('vadar14_richards',MODELS)
         with self.assertRaises(ValueError):assign('vadar14_richards',p,f['coordinates'],'unused',[])

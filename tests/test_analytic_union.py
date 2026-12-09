@@ -4,8 +4,8 @@ import unittest
 
 import numpy as np
 
-from analytic_measures import ball_intersection
-from analytic_union import check_export, lens, monte_carlo_union, simplex_term, union_from_simplices
+from pycasta2.analytic_measures import ball_intersection
+from pycasta2.analytic_union import check_export, lens, monte_carlo_union, simplex_term, union_from_simplices
 
 
 def exact_alpha_complex(c, r):

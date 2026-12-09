@@ -5,8 +5,8 @@ import unittest
 import numpy as np
 from scipy.spatial import Delaunay
 
-from analytic_geometric import mouth_geometric, region_geometric, tetra_geometric, triangle_geometric
-from analytic_polytope import ball_polytope_intersection, tetra_planes, tetra_volume
+from pycasta2.analytic_geometric import mouth_geometric, region_geometric, tetra_geometric, triangle_geometric
+from pycasta2.analytic_polytope import ball_polytope_intersection, tetra_planes, tetra_volume
 
 
 def exact_alpha_complex(c, r):

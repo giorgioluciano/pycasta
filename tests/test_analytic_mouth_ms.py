@@ -3,7 +3,7 @@ import unittest
 
 import numpy as np
 
-from analytic_mouth_ms import (free_edge_length, mouth_ms, triangle_free_area_and_arcs, triangle_planes)
+from pycasta2.analytic_mouth_ms import (free_edge_length, mouth_ms, triangle_free_area_and_arcs, triangle_planes)
 
 
 def numeric_arcs(V, r, n=400000):

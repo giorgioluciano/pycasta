@@ -1,5 +1,5 @@
 import unittest
-import vadar15_richards as v
+from pycasta2 import vadar15_richards as v
 
 
 class VadarSourceAlignment(unittest.TestCase):

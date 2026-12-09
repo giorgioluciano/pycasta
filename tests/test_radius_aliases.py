@@ -3,7 +3,7 @@ from types import SimpleNamespace
 
 import pandas as pd
 
-from radius_models import ALIASES, MODELS, assign
+from pycasta2.radius_models import ALIASES, MODELS, assign
 
 
 class PycastaUniversalAlias(unittest.TestCase):

@@ -6,7 +6,7 @@ from unittest import mock
 
 import numpy as np
 
-import analytic_report as ar
+from pycasta2 import analytic_report as ar
 
 
 def fake_region(cells, K, xyz, radii, ids, workers=1):

@@ -1,6 +1,6 @@
 import unittest
 from itertools import combinations
-import cast_alpha as candidate
+from pycasta2 import cast_alpha as candidate
 
 def fixture():
     return dict(ok=True,alpha_all_dimensions_exported=True,index_space='input_atoms',

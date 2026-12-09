@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 from types import SimpleNamespace
 
-import batch_pycasta as bp
+from pycasta2 import batch_pycasta as bp
 import test_batch_tools as tb
 
 
@@ -16,7 +16,7 @@ class CleanOptionTests(unittest.TestCase):
         seen = {}
 
         def runner(cmd, **kw):
-            path = Path(cmd[cmd.index("pdb") + 1])
+            path = Path(cmd[cmd.index("pycasta2.run_cast_pdb") + 1])
             seen["path"] = path
             seen["text"] = path.read_text(encoding="utf-8")
             tb.write_run(Path(cmd[cmd.index("--out") + 1]), [5.0])

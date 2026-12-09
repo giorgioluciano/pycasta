@@ -3,8 +3,8 @@ import unittest
 
 import numpy as np
 
-from analytic_measures import _frame, ball_intersection
-from analytic_polytope import (ball_polytope_intersection, tetra_ball_intersection, tetra_free_volume_vertex_balls,
+from pycasta2.analytic_measures import _frame, ball_intersection
+from pycasta2.analytic_polytope import (ball_polytope_intersection, tetra_ball_intersection, tetra_free_volume_vertex_balls,
                                tetra_planes, tetra_volume)
 
 

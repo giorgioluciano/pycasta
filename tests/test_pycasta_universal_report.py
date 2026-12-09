@@ -4,7 +4,7 @@ from unittest import mock
 
 import pandas as pd
 
-import radius_models as rm
+from pycasta2 import radius_models as rm
 
 
 def make(elements):
