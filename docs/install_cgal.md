@@ -1,115 +1,64 @@
-# Installazione di CGAL su Windows per pycasta
+# Building the pocketlab backend on Windows
 
-Questo documento descrive come installare CGAL e compilare il backend weighted Delaunay (`pocketlab`) per usare la triangolazione regular/weighted di CGAL invece del fallback SciPy.
+`pycasta2` needs `pocketlab`, a C++ extension (pybind11 + CGAL) that computes the
+exact weighted alpha complex. It is installed separately from `pycasta2`.
+The reference build used for the COACH420 benchmark is the commit tagged
+`pocketlab-baseline-20261204` (Python 3.12, `core.cp312-win_amd64.pyd`); the first
+public release is tagged `v0.1.0`.
 
-## Prerequisiti
+License note: `pocketlab` is GPL-3.0-or-later because CGAL's alpha-shape and
+triangulation code is GPL.
 
-- **Python 3.11+** (es. Miniconda/conda)
-- **Git**
-- **Visual Studio Build Tools 2019** o VS 2019/2022 con supporto C++
-- **CMake 3.18+**
+## Prerequisites
 
-## Passo 1: Clonare pocketlab
+- Python 3.11 or newer (3.12 is the reference), for example from Miniconda
+- Git
+- Visual Studio Build Tools 2019, or Visual Studio 2019/2022, with the C++ workload
+- CMake 3.18 or newer
 
-```bash
-cd C:\github
-git clone https://github.com/giorgioluciano/pocketlab.git
-cd C:\github\pocketlab
-```
+## Step 1: clone pocketlab
 
-## Passo 2: Installare CGAL e dipendenze con vcpkg
+    cd C:\github
+    git clone https://github.com/giorgioluciano/pocketlab.git
+    cd pocketlab
+    git checkout v0.1.0
 
-```bash
-cd C:\github\pocketlab
-git clone https://github.com/Microsoft/vcpkg.git
-cd vcpkg
-.\bootstrap-vcpkg.bat
-.\vcpkg install cgal --triplet x64-windows
-```
+## Step 2: install CGAL and its dependencies with vcpkg
 
-Questo installerà CGAL, Boost, GMP, MPFR e tutte le dipendenze in:
-C:\github\pocketlab\vcpkg\installed\x64-windows
+    cd C:\github\pocketlab
+    git clone https://github.com/Microsoft/vcpkg.git
+    cd vcpkg
+    .\bootstrap-vcpkg.bat
+    .\vcpkg install cgal --triplet x64-windows
 
-text
+This installs CGAL, Boost, GMP and MPFR into
+`C:\github\pocketlab\vcpkg\installed\x64-windows`. It can take 20-30 minutes and
+download several GB.
 
-**Nota:** Questa operazione può richiedere 20-30 minuti e scaricare diversi GB.
+## Step 3: build pocketlab
 
-## Passo 3: Compilare pocketlab
+Run this in a Command Prompt, in the same Python environment you use for `pycasta2`:
 
-Torna in `C:\github\pocketlab` ed esegui:
+    cd C:\github\pocketlab
+    set CMAKE_TOOLCHAIN_FILE=C:\github\pocketlab\vcpkg\scripts\buildsystems\vcpkg.cmake
+    set VCPKG_TARGET_TRIPLET=x64-windows
+    pip install -v --no-deps .
 
-```bash
-cd C:\github\pocketlab
-set CMAKE_TOOLCHAIN_FILE=C:\github\pocketlab\vcpkg\scripts\buildsystems\vcpkg.cmake
-set VCPKG_TARGET_TRIPLET=x64-windows
-pip install -e .
-```
+## Step 4: make the runtime DLLs available
 
-Se la build va a buon fine, vedrai:
+The vcpkg runtime DLLs must be reachable by Python. Copy them next to the extension:
 
-```text
-Successfully built pocketlab
-Successfully installed pocketlab-0.1.0
-```
+    copy C:\github\pocketlab\vcpkg\installed\x64-windows\bin\*.dll %CONDA_PREFIX%\Lib\site-packages\pocketlab\
 
-## Passo 4: Copiare le DLL
+## Step 5: check the installation
 
-Le DLL di runtime devono essere accessibili a Python. Copiale in `site-packages`:
+    python -c "import pocketlab; print(pocketlab.__file__)"
+    cd C:\github\pocketlab
+    python -m pytest tests
 
-```bash
-copy C:\github\pocketlab\vcpkg\installed\x64-windows\bin\*.dll %CONDA_PREFIX%\Lib\site-packages\pocketlab\
-```
+Then run `pycasta2` on the bundled example:
 
-Se usi un ambiente conda chiamato `pycasta`, il comando diventa:
+    pycasta2 run examples\1fkf.pdb --out out_1fkf
 
-```bash
-copy C:\github\pocketlab\vcpkg\installed\x64-windows\bin\*.dll C:\Users\Giorgio\miniconda3\envs\pycasta\Lib\site-packages\pocketlab\
-```
-
-## Passo 5: Verificare
-
-```bash
-python -c "import pocketlab.core; print('OK:', pocketlab.__file__)"
-```
-
-Se stampa il percorso senza errori, l'installazione è riuscita.
-
-## Passo 6: Usare in pycasta
-
-Ora puoi eseguire script che usano `cgal_weighted_delaunay`:
-
-```bash
-cd C:\github\pycasta
-python benchmark\compare_delaunay_backends.py
-```
-
-## Note importanti
-
-1. **Non rimuovere la cartella `vcpkg`** dopo la build: le DLL servono a runtime.
-2. **Se cambi ambiente Python**, devi ricopiare le DLL nel nuovo `site-packages`.
-3. **Il backend weighted** è significativamente più lento di SciPy, ma produce una triangolazione topologicamente diversa che tiene conto dei raggi atomici.
-4. **I power radii** non sono attualmente esposti dal wrapper Python; i raggi usati nei confronti sono circumsfere euclidee delle celle weighted.
-
-## Troubleshooting
-
-### ImportError: DLL load failed
-
-Assicurati di aver copiato le DLL in `site-packages\pocketlab\`. Se il problema persiste, prova ad aggiungere temporaneamente al PATH:
-
-```bash
-set PATH=C:\github\pocketlab\vcpkg\installed\x64-windows\bin;%PATH%
-python -c "import pocketlab.core; print('OK')"
-```
-
-### CMake non trova CGAL
-
-Usa il toolchain file di vcpkg:
-
-```bash
-set CMAKE_TOOLCHAIN_FILE=C:\github\pocketlab\vcpkg\scripts\buildsystems\vcpkg.cmake
-```
-
-### Build fallisce con errori di compilazione
-
-Verifica di avere Visual Studio Build Tools 2019 o successivo installato con il workload "Desktop development with C++".
-
+If `pocketlab` is missing, `pycasta2 run` and `pycasta2 batch` stop with an error
+message and exit code 2.
