@@ -78,30 +78,30 @@ This is a project decision, not a statement about CASTp behaviour: the model rem
 
 ## Limiti noti su COACH420 (castp_protor_se)
 
-- Il modello rifiuta elementi diversi da C, N, O, S. Il selenio della selenometionina e' trattato come zolfo (`castp_protor_se`).
-- Quattro strutture contengono residui fosforilati (atomo P sotto THR/SER) e falliscono: 1h1pa (pThr161), 1h1sa (pThr161), 1ydse (pThr183, pSer324), 1ydte (pThr183, pSer324). I loro 4 ligandi sono contati come mancati (4 su 653, 0,6 %).
-- Nessun raggio e' stato inventato per il fosforo: non esiste una fonte CASTp verificata per questo valore.
+- The model rejects elements other than C, N, O and S. The selenium of selenomethionine is treated as sulfur (`castp_protor_se`).
+- Four structures contain phosphorylated residues (a P atom under THR/SER) and fail: 1h1pa (pThr161), 1h1sa (pThr161), 1ydse (pThr183, pSer324), 1ydte (pThr183, pSer324). Their 4 ligands are counted as misses (4 of 653, 0.6%).
+- No radius was invented for phosphorus: there is no verified CASTp source for this value.
 
-## Benchmark Huang-Schroeder (48 strutture bound), castp_protor_se
+## Huang-Schroeder benchmark (48 bound structures), castp_protor_se
 
 - Strutture: 48 complessi bound (codici dalla Tabella 1 di MSPocket), scaricati da RCSB; preparazione con `prep_huang48.py`.
 - Recettore: catene ATOM con almeno un atomo a 4,0 A o meno dal ligando; niente acqua, ioni, idrogeni, altri HETATM; una conformazione (altloc vuoto o A); primo modello.
 - Ligando: una sola copia (catena con ID piu' basso). 1apu e 1pso: tutta la catena I. 1ida: 0PO. 2tmn: 0FA. 4phv: solo il residuo B100 (due orientazioni di VAC).
 - Valutazione: `batch_pycasta.py --radius-model castp_protor_se --probe 1.4 --clean`, DCA dal centro di ogni regione (tutte le classi), soglia 4,0 A.
-- Risultato: top-1 56,3 %, top-3 83,3 %, top-5 83,3 % (48 ligandi); 42/48 con almeno una regione entro 4 A. Nessuna ottimizzazione su questo set.
+- Result: top-1 56.3%, top-3 83.3%, top-5 83.3% (48 ligands); 42/48 with at least one region within 4 A. No optimization on this set.
 - Non e' il criterio PPc sulle tasche del set originale: il confronto con i valori pubblicati di CAST (67 % e 83 %) e' indicativo.
 
 ## Confronto con CASTpFold reale sulle 48 bound
 
 - CASTpFold (https://cfold.bme.uic.edu/castpfold/) eseguito il 2026-12-01 su 48 recettori senza HETATM (stessi file del clone). Valutazione con `castp_eval48.py`, tasche ordinate per indice (verificato: segue Vol_sa in tutte le 48).
-- Criterio sul centroide (centroide degli atomi della tasca, soglia 4,0 A): top-1 58,3 %, top-3 81,2 %, top-5 83,3 %.
+- Centroid criterion (centroid of the pocket atoms, threshold 4.0 A): top-1 58.3%, top-3 81.2%, top-5 83.3%.
 - Criterio sul contatto (almeno un atomo del ligando entro 4,0 A da un atomo di tasca; piu' permissivo): top-1 75,0 %, top-3 93,8 %, top-5 95,8 %.
-- Clone castp_protor_se (DCA dal centro regione): top-1 56,3 %, top-3 83,3 %, top-5 83,3 %. Differenza dal centroide di CASTp: una struttura per soglia.
-- Dettaglio per struttura: docs/castp_real_huang48.csv. I criteri non coincidono con il PPc della pubblicazione originale.
+- castp_protor_se clone (DCA from the region center): top-1 56.3%, top-3 83.3%, top-5 83.3%. Difference from the CASTp centroid: one structure per threshold.
+- Per-structure detail: docs/castp_real_huang48.csv. The criteria do not coincide with the PPc of the original publication.
 
 ## Huang-Schroeder 48 bound: criterio sul contatto
 
-Modello `castp_protor_se`, sonda 1,4 A, ligandi con almeno 6 atomi pesanti, 48/48 strutture. Script: `eval_contact.py`.
+Model `castp_protor_se`, probe 1.4 A, ligands with at least 6 heavy atoms, 48/48 structures. Script: `eval_contact.py`.
 
 | Criterio | Top-1 | Top-3 | Top-5 |
 |---|---|---|---|
@@ -111,11 +111,11 @@ Modello `castp_protor_se`, sonda 1,4 A, ligandi con almeno 6 atomi pesanti, 48/4
 
 Casi non al primo posto col contatto: 12 al rango 2 o 3, 1blh al rango 14 (sito frammentato in regioni minuscole), 2pk4 senza regione a contatto (la piu vicina ha il centro a 8,4 A). In 1ulb il ligando sta in un connettore da 204 tetraedri il cui centro supera i 4 A: il DCA sul centro lo penalizza.
 
-Limiti: set bound usato per mettere a punto il clone, nessuna verifica indipendente. Il contatto sugli atomi di rivestimento non e certificato come equivalente a quello di CASTp.
+Limitations: the bound set was used to tune the clone, with no independent verification. Contact on the lining atoms is not certified as equivalent to the one in CASTp.
 
 ## Huang-Schroeder 48 unbound
 
-Preparazione: `prep_huang48_unbound.py` sovrappone i Calpha identici (allineamento di sequenza per catena, Kabsch, esclusione degli scostamenti oltre 3 A) della proteina bound a quella unbound e porta il ligando bound nel sistema di coordinate dell'unbound. 47 coppie su 48: 3mth/6ins esclusa (nessuna sovrapposizione coerente, forte cambio conformazionale). Modello `castp_protor_se`, sonda 1,4 A, ligandi con almeno 6 atomi pesanti.
+Preparation: `benchmarks/prep_huang48_unbound.py` superimposes the identical C-alpha atoms (per-chain sequence alignment, Kabsch, excluding deviations above 3 A) of the bound protein onto the unbound one and moves the bound ligand into the unbound coordinate system. 47 pairs out of 48: 3mth/6ins is excluded (no consistent superposition, strong conformational change). Model `castp_protor_se`, probe 1.4 A, ligands with at least 6 heavy atoms.
 
 | Criterio | Top-1 | Top-3 | Top-5 |
 |---|---|---|---|
@@ -123,7 +123,7 @@ Preparazione: `prep_huang48_unbound.py` sovrappone i Calpha identici (allineamen
 | Contatto 4 A, `support` | 33/47 (70,2%) | 41/47 (87,2%) | 45/47 (95,7%) |
 | Contatto 4 A, `tetvol` | 34/47 (72,3%) | 40/47 (85,1%) | 45/47 (95,7%) |
 
-Stesse 47 strutture sul bound (contatto, `support`): 34/47 (72,3%), 45/47 (95,7%), 45/47 (95,7%). Dalle 47 coppie: 30 con rango invariato, 8 migliorano, 9 peggiorano (1mtw 1->7, 1pdz 1->5, 1hyt 1->4).
+Same 47 structures on the bound set (contact, `support`): 34/47 (72.3%), 45/47 (95.7%), 45/47 (95.7%). Of the 47 pairs: 30 keep the same rank, 8 improve, 9 get worse (1mtw 1->7, 1pdz 1->5, 1hyt 1->4).
 
 Limiti: il ligando unbound e il ligando bound portato per sovrapposizione (RMSD Calpha 0,14-1,39 A), non una posizione sperimentale. Il clone e stato messo a punto sul set bound.
 

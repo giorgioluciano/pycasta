@@ -10,7 +10,7 @@ def rk(v):
 
 
 cols = {"contatto": ("contact_support", "rank_atom_contact"), "centroide": ("dca_support", "rank_centroid"), "contatto-vol": ("contact_tetvol", "rank_atom_contact"), "centroide-vol": ("dca_tetvol", "rank_centroid"), "contatto-an": ("contact_analytic", "rank_atom_contact"), "centroide-an": ("dca_analytic", "rank_centroid")}
-print("strutture comuni:", len(common))
+print("common structures:", len(common))
 for name, (a, b) in cols.items():
     for label, d, col in (("clone", cl, a), ("CASTp", ca, b)):
         r = [rk(d[p][col]) for p in common]
