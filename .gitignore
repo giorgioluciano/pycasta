@@ -106,3 +106,6 @@ runs/
 *.npz
 inventory_*.txt
 output_batch/
+
+# benchmark datasets: download with scripts/download_pocketpicker_dataset.py
+scripts/data/
