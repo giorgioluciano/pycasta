@@ -76,7 +76,7 @@ MS mouth (ours vs CASTp): area +8..19%, circumference +13..40%; CASTp mouth shap
 
 This is a project decision, not a statement about CASTp behaviour: the model remains not certified equivalent to CASTp. Phosphorus (for example phosphorylated THR/SER written as ATOM records) has no radius in the table and is still rejected; in COACH420 this affects 4 of 420 proteins (1h1pa, 1h1sa, 1ydse, 1ydte). `castp_protor` is unchanged and keeps rejecting every element other than C, N, O, S.
 
-## Limiti noti su COACH420 (castp_protor_se)
+## Known limitations on COACH420 (castp_protor_se)
 
 - The model rejects elements other than C, N, O and S. The selenium of selenomethionine is treated as sulfur (`castp_protor_se`).
 - Four structures contain phosphorylated residues (a P atom under THR/SER) and fail: 1h1pa (pThr161), 1h1sa (pThr161), 1ydse (pThr183, pSer324), 1ydte (pThr183, pSer324). Their 4 ligands are counted as misses (4 of 653, 0.6%).
@@ -84,32 +84,32 @@ This is a project decision, not a statement about CASTp behaviour: the model rem
 
 ## Huang-Schroeder benchmark (48 bound structures), castp_protor_se
 
-- Strutture: 48 complessi bound (codici dalla Tabella 1 di MSPocket), scaricati da RCSB; preparazione con `prep_huang48.py`.
-- Recettore: catene ATOM con almeno un atomo a 4,0 A o meno dal ligando; niente acqua, ioni, idrogeni, altri HETATM; una conformazione (altloc vuoto o A); primo modello.
-- Ligando: una sola copia (catena con ID piu' basso). 1apu e 1pso: tutta la catena I. 1ida: 0PO. 2tmn: 0FA. 4phv: solo il residuo B100 (due orientazioni di VAC).
-- Valutazione: `batch_pycasta.py --radius-model castp_protor_se --probe 1.4 --clean`, DCA dal centro di ogni regione (tutte le classi), soglia 4,0 A.
+- Structures: 48 bound complexes (codes from Table 1 of MSPocket), downloaded from RCSB; prepared with `benchmarks/prep_huang48.py`.
+- Receptor: ATOM chains with at least one atom within 4.0 A of the ligand; no water, ions, hydrogens or other HETATM; one conformation (altloc blank or A); first model.
+- Ligand: a single copy (chain with the lowest ID). 1apu and 1pso: the whole chain I. 1ida: 0PO. 2tmn: 0FA. 4phv: only residue B100 (two orientations of VAC).
+- Evaluation: `pycasta2 batch --radius-model castp_protor_se --probe 1.4 --clean`, DCA from the center of each region (all classes), threshold 4.0 A.
 - Result: top-1 56.3%, top-3 83.3%, top-5 83.3% (48 ligands); 42/48 with at least one region within 4 A. No optimization on this set.
-- Non e' il criterio PPc sulle tasche del set originale: il confronto con i valori pubblicati di CAST (67 % e 83 %) e' indicativo.
+- This is not the PPc criterion on the pockets of the original set: the comparison with the published CAST values (67% and 83%) is indicative.
 
-## Confronto con CASTpFold reale sulle 48 bound
+## Comparison with the real CASTpFold on the 48 bound structures
 
-- CASTpFold (https://cfold.bme.uic.edu/castpfold/) eseguito il 2026-12-01 su 48 recettori senza HETATM (stessi file del clone). Valutazione con `castp_eval48.py`, tasche ordinate per indice (verificato: segue Vol_sa in tutte le 48).
+- CASTpFold (https://cfold.bme.uic.edu/castpfold/) run on 2026-12-01 on 48 receptors without HETATM (same files as the clone). Evaluation with a script that is not included in this branch, pockets sorted by index (verified: it follows Vol_sa in all 48).
 - Centroid criterion (centroid of the pocket atoms, threshold 4.0 A): top-1 58.3%, top-3 81.2%, top-5 83.3%.
-- Criterio sul contatto (almeno un atomo del ligando entro 4,0 A da un atomo di tasca; piu' permissivo): top-1 75,0 %, top-3 93,8 %, top-5 95,8 %.
+- Contact criterion (at least one ligand atom within 4.0 A of a pocket atom; more permissive): top-1 75.0%, top-3 93.8%, top-5 95.8%.
 - castp_protor_se clone (DCA from the region center): top-1 56.3%, top-3 83.3%, top-5 83.3%. Difference from the CASTp centroid: one structure per threshold.
 - Per-structure detail: docs/castp_real_huang48.csv. The criteria do not coincide with the PPc of the original publication.
 
-## Huang-Schroeder 48 bound: criterio sul contatto
+## Huang-Schroeder 48 bound: contact criterion
 
-Model `castp_protor_se`, probe 1.4 A, ligands with at least 6 heavy atoms, 48/48 structures. Script: `eval_contact.py`.
+Model `castp_protor_se`, probe 1.4 A, ligands with at least 6 heavy atoms, 48/48 structures. Script: `benchmarks/eval_contact.py`.
 
-| Criterio | Top-1 | Top-3 | Top-5 |
+| Criterion | Top-1 | Top-3 | Top-5 |
 |---|---|---|---|
-| DCA 4 A dal centro, `support` | 27/48 (56,2%) | 40/48 (83,3%) | 40/48 (83,3%) |
-| Contatto atomico 4 A, `support` | 34/48 (70,8%) | 46/48 (95,8%) | 46/48 (95,8%) |
-| Contatto atomico 4 A, `tetvol` | 33/48 (68,8%) | 45/48 (93,8%) | 46/48 (95,8%) |
+| DCA 4 A from the center, `support` | 27/48 (56.2%) | 40/48 (83.3%) | 40/48 (83.3%) |
+| Atomic contact 4 A, `support` | 34/48 (70.8%) | 46/48 (95.8%) | 46/48 (95.8%) |
+| Atomic contact 4 A, `tetvol` | 33/48 (68.8%) | 45/48 (93.8%) | 46/48 (95.8%) |
 
-Casi non al primo posto col contatto: 12 al rango 2 o 3, 1blh al rango 14 (sito frammentato in regioni minuscole), 2pk4 senza regione a contatto (la piu vicina ha il centro a 8,4 A). In 1ulb il ligando sta in un connettore da 204 tetraedri il cui centro supera i 4 A: il DCA sul centro lo penalizza.
+Cases not ranked first with contact: 12 at rank 2 or 3, 1blh at rank 14 (site fragmented into tiny regions), 2pk4 with no contacting region (the closest has its center 8.4 A away). In 1ulb the ligand sits in a connector of 204 tetrahedra whose center is beyond 4 A: DCA on the center penalizes it.
 
 Limitations: the bound set was used to tune the clone, with no independent verification. Contact on the lining atoms is not certified as equivalent to the one in CASTp.
 
@@ -117,19 +117,19 @@ Limitations: the bound set was used to tune the clone, with no independent verif
 
 Preparation: `benchmarks/prep_huang48_unbound.py` superimposes the identical C-alpha atoms (per-chain sequence alignment, Kabsch, excluding deviations above 3 A) of the bound protein onto the unbound one and moves the bound ligand into the unbound coordinate system. 47 pairs out of 48: 3mth/6ins is excluded (no consistent superposition, strong conformational change). Model `castp_protor_se`, probe 1.4 A, ligands with at least 6 heavy atoms.
 
-| Criterio | Top-1 | Top-3 | Top-5 |
+| Criterion | Top-1 | Top-3 | Top-5 |
 |---|---|---|---|
-| DCA 4 A dal centro, `support` | 29/47 (61,7%) | 37/47 (78,7%) | 41/47 (87,2%) |
-| Contatto 4 A, `support` | 33/47 (70,2%) | 41/47 (87,2%) | 45/47 (95,7%) |
-| Contatto 4 A, `tetvol` | 34/47 (72,3%) | 40/47 (85,1%) | 45/47 (95,7%) |
+| DCA 4 A from the center, `support` | 29/47 (61.7%) | 37/47 (78.7%) | 41/47 (87.2%) |
+| Contact 4 A, `support` | 33/47 (70.2%) | 41/47 (87.2%) | 45/47 (95.7%) |
+| Contact 4 A, `tetvol` | 34/47 (72.3%) | 40/47 (85.1%) | 45/47 (95.7%) |
 
 Same 47 structures on the bound set (contact, `support`): 34/47 (72.3%), 45/47 (95.7%), 45/47 (95.7%). Of the 47 pairs: 30 keep the same rank, 8 improve, 9 get worse (1mtw 1->7, 1pdz 1->5, 1hyt 1->4).
 
-Limiti: il ligando unbound e il ligando bound portato per sovrapposizione (RMSD Calpha 0,14-1,39 A), non una posizione sperimentale. Il clone e stato messo a punto sul set bound.
+Limitations: the unbound ligand is the bound ligand carried over by superposition (C-alpha RMSD 0.14-1.39 A), not an experimental position. The clone was tuned on the bound set.
 
 ## CASTpFold real vs clone, Huang-Schroeder 47 unbound
 
-Unbound set: 47 receptors (3mth/6ins excluded: unreliable alignment, 1 inlier of 49 within 3 A). The ligand is the bound ligand transferred by superposition, not an experimental position. CASTp real results (47/47 matched) are in `docs/castp_real_huang47_unbound.csv`; evaluation script `castp_eval48.py`.
+Unbound set: 47 receptors (3mth/6ins excluded: unreliable alignment, 1 inlier of 49 within 3 A). The ligand is the bound ligand transferred by superposition, not an experimental position. CASTp real results (47/47 matched) are in `docs/castp_real_huang47_unbound.csv`; the evaluation script is not included in this branch.
 
 Contact criterion (4 A from any pocket atom), top-1 / top-3 / top-5:
 
