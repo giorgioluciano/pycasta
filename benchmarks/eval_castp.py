@@ -10,7 +10,7 @@ from pathlib import Path
 
 import numpy as np
 
-from pycasta2 import batch_pycasta as bp
+from pycasta import batch_pycasta as bp
 
 ORDERS = {"id": None, "vol_sa": "Vol_sa", "vol_ms": "Vol_ms", "area_sa": "Area_sa", "area_ms": "Area_ms"}
 

@@ -2,7 +2,7 @@ import json
 import tempfile
 import unittest
 
-from pycasta2 import batch_pycasta as bp
+from pycasta import batch_pycasta as bp
 import test_batch_tools as tb
 
 

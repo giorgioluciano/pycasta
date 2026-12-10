@@ -19,7 +19,7 @@ from pathlib import Path
 
 import numpy as np
 
-from pycasta2.analytic_polytope import _plane_area, ball_polytope_intersection, tetra_planes, tetra_volume
+from pycasta.analytic_polytope import _plane_area, ball_polytope_intersection, tetra_planes, tetra_volume
 
 _G = {}
 
@@ -155,8 +155,8 @@ def main(argv=None):
     ap.add_argument("--samples", type=int, default=4000, help="MC check points per tetrahedron (0 = skip)")
     ap.add_argument("--json")
     args = ap.parse_args(argv)
-    from pycasta2 import cast_alpha
-    from pycasta2.analytic_union import check_export
+    from pycasta import cast_alpha
+    from pycasta.analytic_union import check_export
     load = lambda p: json.loads(Path(p).read_text(encoding="utf-8-sig"))
     g, m, res = cast_alpha.load(args.complex), cast_alpha.load(args.manifest), load(args.results)
     check_export(g, m)
@@ -167,8 +167,8 @@ def main(argv=None):
         raise ValueError("Invalid coordinates/radii")
     mc = None
     if args.samples:
-        from pycasta2.analytic_lining_check import region_lining_mc
-        from pycasta2.analytic_pockets import region_measures
+        from pycasta.analytic_lining_check import region_lining_mc
+        from pycasta.analytic_pockets import region_measures
         from scipy.spatial import cKDTree
         mc = (region_measures, region_lining_mc, cKDTree(xyz))
     out, t0 = [], time.time()

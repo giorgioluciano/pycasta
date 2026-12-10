@@ -1,7 +1,7 @@
 # Building the pocketlab backend on Windows
 
-`pycasta2` needs `pocketlab`, a C++ extension (pybind11 + CGAL) that computes the
-exact weighted alpha complex. It is installed separately from `pycasta2`.
+`pycasta` needs `pocketlab`, a C++ extension (pybind11 + CGAL) that computes the
+exact weighted alpha complex. It is installed separately from `pycasta`.
 The reference build used for the COACH420 benchmark is the commit tagged
 `pocketlab-baseline-20261204` (Python 3.12, `core.cp312-win_amd64.pyd`); the first
 public release is tagged `v0.1.0`.
@@ -37,7 +37,7 @@ download several GB.
 
 ## Step 3: build pocketlab
 
-Run this in a Command Prompt, in the same Python environment you use for `pycasta2`:
+Run this in a Command Prompt, in the same Python environment you use for `pycasta`:
 
     cd C:\github\pocketlab
     set CMAKE_TOOLCHAIN_FILE=C:\github\pocketlab\vcpkg\scripts\buildsystems\vcpkg.cmake
@@ -56,9 +56,9 @@ The vcpkg runtime DLLs must be reachable by Python. Copy them next to the extens
     cd C:\github\pocketlab
     python -m pytest tests
 
-Then run `pycasta2` on the bundled example:
+Then run `pycasta` on the bundled example:
 
-    pycasta2 run examples\1fkf.pdb --out out_1fkf
+    pycasta run examples\1fkf.pdb --out out_1fkf
 
-If `pocketlab` is missing, `pycasta2 run` and `pycasta2 batch` stop with an error
+If `pocketlab` is missing, `pycasta run` and `pycasta batch` stop with an error
 message and exit code 2.

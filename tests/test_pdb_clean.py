@@ -1,6 +1,6 @@
 import unittest
 
-from pycasta2.pdb_clean import clean_pdb_text
+from pycasta.pdb_clean import clean_pdb_text
 
 
 def line(rec, serial, name, alt, res, chain, seq, icode, x, el):

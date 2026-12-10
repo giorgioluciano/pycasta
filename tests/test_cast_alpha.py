@@ -1,7 +1,7 @@
 import copy,json,unittest
 from pathlib import Path
 import numpy as np
-from pycasta2.cast_alpha import reconstruct,measures,free_fraction,compare
+from pycasta.cast_alpha import reconstruct,measures,free_fraction,compare
 from scipy.spatial import cKDTree
 
 def one_tetra():

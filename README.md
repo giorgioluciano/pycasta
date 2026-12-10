@@ -1,7 +1,7 @@
-# pycasta2
+# pycasta
 
 Local pocket analysis of protein structures: an alternative to CASTp that runs on
-your machine. `pycasta2` computes the exact weighted alpha complex of a PDB file,
+your machine. `pycasta` computes the exact weighted alpha complex of a PDB file,
 extracts the pockets and cavities, and reports their measures. It can analyze a
 single PDB file or a whole directory.
 
@@ -12,7 +12,7 @@ License: GPL-3.0-or-later.
 
 ## Requirements
 
-- Python 3.10 or newer for `pycasta2` itself; the geometric backend needs 3.11 or
+- Python 3.10 or newer for `pycasta` itself; the geometric backend needs 3.11 or
   newer (3.12 is the reference environment).
 - `pocketlab`, the C++ backend (CGAL). It is installed separately: see
   [docs/install_cgal.md](docs/install_cgal.md).
@@ -21,22 +21,22 @@ License: GPL-3.0-or-later.
 
     pip install -e .
 
-`pycasta2 run` and `pycasta2 batch` stop with an error message and exit code 2 if
+`pycasta run` and `pycasta batch` stop with an error message and exit code 2 if
 `pocketlab` is not installed.
 
 ## Usage
 
 Analyze one PDB file:
 
-    pycasta2 run examples/1fkf.pdb --out out_1fkf
+    pycasta run examples/1fkf.pdb --out out_1fkf
 
 Analyze a directory of PDB files:
 
-    pycasta2 batch --pdb-dir pdbs --out out_batch
+    pycasta batch --pdb-dir pdbs --out out_batch
 
 Compute the exact analytic measures of a finished run (slow, optional):
 
-    pycasta2 measures COMPLEX MANIFEST RESULTS --workers 4
+    pycasta measures COMPLEX MANIFEST RESULTS --workers 4
 
 Each run writes a complex file, `manifest.json` and a results file to `--out`.
 
@@ -54,7 +54,7 @@ Each run writes a complex file, `manifest.json` and a results file to `--out`.
 | `batch` | `--jobs`, `--workers`, `--timeout`, `--force`, `--limit` | parallelism, per-structure timeout, re-run finished entries, cap the number of structures |
 | `batch` | `--threshold`, `--min-ligand-atoms`, `--classes` | ligand-based evaluation settings |
 
-Run `pycasta2 COMMAND --help` for the full list. The radius models are described in
+Run `pycasta COMMAND --help` for the full list. The radius models are described in
 [docs/radius_models.md](docs/radius_models.md).
 
 ## Benchmark: COACH420
@@ -65,8 +65,8 @@ Counts are Top-1 / Top-3 / Top-5 out of 653 ligands.
 
 | Method | Top-1 | Top-3 | Top-5 |
 | --- | --- | --- | --- |
-| pycasta2 `tetvol` | 300 | 370 | 389 |
-| pycasta2 `support` | 298 | 366 | 389 |
+| pycasta `tetvol` | 300 | 370 | 389 |
+| pycasta `support` | 298 | 366 | 389 |
 | CASTp `vol_ms` | 289 | 366 | 383 |
 | CASTp `area_ms` | 288 | 357 | 378 |
 | CASTp `area_sa` | 287 | 369 | 385 |
@@ -81,7 +81,7 @@ with the article. The summary tables are in [notes/](notes/).
 
 ## Repository layout
 
-- `src/pycasta2/`: the package
+- `src/pycasta/`: the package
 - `tests/`: unit and regression tests (`python -m pytest tests`)
 - `benchmarks/`: benchmark and evaluation scripts
 - `tools/`: maintenance and validation scripts

@@ -3,8 +3,8 @@ import unittest
 import numpy as np
 from scipy.spatial import Delaunay
 
-from pycasta2.analytic_pockets import region_measures
-from pycasta2.analytic_polytope import tetra_volume
+from pycasta.analytic_pockets import region_measures
+from pycasta.analytic_polytope import tetra_volume
 
 
 def cloud(seed=8, n=45):

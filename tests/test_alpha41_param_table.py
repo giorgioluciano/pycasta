@@ -2,7 +2,7 @@
 import unittest
 from pathlib import Path
 
-from pycasta2 import radius_models as rm
+from pycasta import radius_models as rm
 
 PARAM = rm.DEFAULT_PARAM
 

@@ -5,7 +5,7 @@ from pathlib import Path
 
 import numpy as np
 
-from pycasta2 import batch_pycasta as bp
+from pycasta import batch_pycasta as bp
 
 out_dir, pdb_dir = Path(sys.argv[1]), Path(sys.argv[2])
 thr = float(sys.argv[3]) if len(sys.argv) > 3 else 4.0

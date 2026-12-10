@@ -1,5 +1,5 @@
 import unittest
-from pycasta2.vadar15_richards import atom_type,assign_records,load_data
+from pycasta.vadar15_richards import atom_type,assign_records,load_data
 class Tests(unittest.TestCase):
     def radius(self,res,atom):return assign_records([dict(residue_name=res,atom_name=atom)])[0][0]
     def test_tables_not_mod(self):

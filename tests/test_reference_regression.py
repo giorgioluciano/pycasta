@@ -1,6 +1,6 @@
 import gzip, hashlib, json, random, unittest
 from pathlib import Path
-from pycasta2 import cast_alpha
+from pycasta import cast_alpha
 
 REF = Path(__file__).resolve().parent / 'data' / 'reference' / '1fkf_baseline'
 CASES = {

@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from pycasta2.cli import main
+from pycasta.cli import main
 
 pytest.importorskip("pocketlab")
 DATA = Path(__file__).parent / "data"

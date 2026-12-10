@@ -67,8 +67,8 @@ MS mouth (ours vs CASTp): area +8..19%, circumference +13..40%; CASTp mouth shap
 
 ## 6. Reproduce
 
-    pycasta2 run examples/1fkf.pdb --out out_1fkf --radius-model castp_protor --probe-radius 1.4
-    pycasta2 measures COMPLEX MANIFEST RESULTS --probe 1.4 --workers 4
+    pycasta run examples/1fkf.pdb --out out_1fkf --radius-model castp_protor --probe-radius 1.4
+    pycasta measures COMPLEX MANIFEST RESULTS --probe 1.4 --workers 4
 
 `COMPLEX`, `MANIFEST` and `RESULTS` are the complex file, `manifest.json` and the results file that `run` writes to `--out`. The radii are assigned inside `run` from `--radius-model`; no separate radii file is needed. Tests: `python -m pytest tests`.
 
@@ -93,7 +93,7 @@ This is a project decision, not a statement about CASTp behaviour: the model rem
 - Structures: 48 bound complexes (codes from Table 1 of MSPocket), downloaded from RCSB; prepared with `benchmarks/prep_huang48.py`.
 - Receptor: ATOM chains with at least one atom within 4.0 A of the ligand; no water, ions, hydrogens or other HETATM; one conformation (altloc blank or A); first model.
 - Ligand: a single copy (chain with the lowest ID). 1apu and 1pso: the whole chain I. 1ida: 0PO. 2tmn: 0FA. 4phv: only residue B100 (two orientations of VAC).
-- Evaluation: `pycasta2 batch --radius-model castp_protor_se --probe 1.4 --clean`, DCA from the center of each region (all classes), threshold 4.0 A.
+- Evaluation: `pycasta batch --radius-model castp_protor_se --probe 1.4 --clean`, DCA from the center of each region (all classes), threshold 4.0 A.
 - Result: top-1 56.3%, top-3 83.3%, top-5 83.3% (48 ligands); 42/48 with at least one region within 4 A. No optimization on this set.
 - This is not the PPc criterion on the pockets of the original set: the comparison with the published CAST values (67% and 83%) is indicative.
 

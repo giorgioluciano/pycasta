@@ -11,7 +11,7 @@ import math
 
 import numpy as np
 
-from pycasta2.analytic_measures import _EPS, _GL_W, _GL_X, _arcs, _frame, _inside, _pole
+from pycasta.analytic_measures import _EPS, _GL_W, _GL_X, _arcs, _frame, _inside, _pole
 
 
 def _unit_planes(planes):

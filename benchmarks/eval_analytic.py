@@ -1,8 +1,8 @@
 import csv, json, sys, time
 from pathlib import Path
 import numpy as np
-from pycasta2 import batch_pycasta as bp
-from pycasta2.analytic_polytope import tetra_vertex_ball_cover, tetra_volume
+from pycasta import batch_pycasta as bp
+from pycasta.analytic_polytope import tetra_vertex_ball_cover, tetra_volume
 
 out_dir, pdb_dir, out_csv = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3]
 only = set(sys.argv[4:])

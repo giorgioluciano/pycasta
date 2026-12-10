@@ -1,9 +1,9 @@
-﻿# COACH420 benchmark: PyCASTa vs CASTpFold (v01, 2026-12-07 16:23)
+# COACH420 benchmark: PyCASTa vs CASTpFold (v01, 2026-12-07 16:23)
 
 ## Setup
 - Benchmark: COACH420, 420 structures, 653 ligands (min 6 ligand atoms, success threshold 4.0 A).
 - PyCASTa models: castp_protor_se (416 structures) and castp_protor_se_p (4 phosphorus cases: 1h1pa, 1h1sa, 1ydse, 1ydte). P radius 1.82 A (NucProt P4H0u).
-- Main run: C:\data\pycasta2_coach420_se. Patch run (--clean, same parameters): C:\data\pycasta2_coach420_se_p_clean. Merged: C:\data\pycasta2_coach420_merged (merge_batches.py, self-check OK).
+- Main run: C:\data\pycasta_coach420_se. Patch run (--clean, same parameters): C:\data\pycasta_coach420_se_p_clean. Merged: C:\data\pycasta_coach420_merged (merge_batches.py, self-check OK).
 - 420/420 structures ok; 653/653 ligands in ok runs.
 - Fallback radii: 932,967 atoms, 211 without a ProtOr entry (0.023%): 171 SE of MET (S radius), 6 P and 18 phosphate O (handled by the _p model), 16 other non-standard names (0.0017%, per-element default radius).
 
@@ -39,7 +39,7 @@ A ligand is found at rank k if any pocket atom of the k-th pocket is within 4.0 
 - PyCASTa is ahead of CASTp by 9-17 ligands at top-1 and by 1-5 at top-3 and top-5 (except area_ms), under the centroid criterion. No paired per-ligand comparison yet.
 
 ## Commands
-python merge_batches.py --main C:\data\pycasta2_coach420_se --patch C:\data\pycasta2_coach420_se_p_clean --out C:\data\pycasta2_coach420_merged
+python merge_batches.py --main C:\data\pycasta_coach420_se --patch C:\data\pycasta_coach420_se_p_clean --out C:\data\pycasta_coach420_merged
 python count_fallback_atoms.py --pdb-dir C:\data\coach420 --map nucprot_protor_map.csv --out fallback_atoms.csv
 python eval_castp.py --root C:\data\coach420 --castp-dir C:\data\castp_real\coach420_prot --out C:\data\eval_castp_prot_centroid
 python eval_castp.py --root C:\data\coach420 --castp-dir C:\data\castp_real\coach420_prot --mode contact --out C:\data\eval_castp_prot_contact

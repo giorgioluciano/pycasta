@@ -78,7 +78,7 @@ def vadar_expected(res, raw, backbone, res_src, term, alias):
 
 def model_check(model_dir, data, backbone, res_src, term, alias):
     sys.path.insert(0, str(model_dir))
-    from pycasta2 import vadar15_richards as model
+    from pycasta import vadar15_richards as model
     cases = set()
     residues = list(res_src) + ["XYZ"]
     for r, rules in res_src.items():

@@ -3,7 +3,7 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "pycasta2"
+name = "pycasta"
 version = "0.1.0"
 description = "Local pocket analysis of PDB structures: an alternative to CASTp, using an exact weighted alpha complex"
 readme = "README.md"
@@ -13,11 +13,11 @@ license-files = ["LICENSE"]
 dependencies = ["numpy", "scipy", "biopandas"]
 
 [project.scripts]
-pycasta2 = "pycasta2.cli:main"
+pycasta = "pycasta.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
-include = ["pycasta2*"]
+include = ["pycasta*"]
 
 [tool.setuptools.package-data]
-pycasta2 = ["*.json"]
+pycasta = ["*.json"]

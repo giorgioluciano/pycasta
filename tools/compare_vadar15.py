@@ -1,6 +1,6 @@
 import argparse,csv,json
 from pathlib import Path
-from pycasta2.vadar15_richards import assign_records
+from pycasta.vadar15_richards import assign_records
 p=argparse.ArgumentParser(description='Compare source-derived VADAR15 radii against supplied VADAR14 1FKF observations; NOT VADAR15 binary validation')
 p.add_argument('--reference',type=Path,default=Path(__file__).with_name('vadar14_1fkf_observed.csv'))
 p.add_argument('--out',type=Path,default=Path('output_vadar15_comparison'))

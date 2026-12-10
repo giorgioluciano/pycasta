@@ -4,7 +4,7 @@ import unittest
 
 import numpy as np
 
-from pycasta2.analytic_measures import ball_intersection
+from pycasta.analytic_measures import ball_intersection
 
 
 def lens(R, r, d):

@@ -7,7 +7,7 @@ from pathlib import Path
 
 import numpy as np
 
-from pycasta2.batch_pycasta import parse_ligands, region_stats
+from pycasta.batch_pycasta import parse_ligands, region_stats
 
 SALT = "pycasta-split-v1"
 

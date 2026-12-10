@@ -15,7 +15,7 @@ from pathlib import Path
 
 import numpy as np
 
-from pycasta2.analytic_polytope import tetra_vertex_ball_cover, tetra_volume
+from pycasta.analytic_polytope import tetra_vertex_ball_cover, tetra_volume
 
 
 def _covered_by_any(points, xyz, radii, tree, rmax):
@@ -85,7 +85,7 @@ def main(argv=None):
     ap.add_argument("--seed", type=int, default=12345)
     ap.add_argument("--json")
     args = ap.parse_args(argv)
-    from pycasta2.analytic_union import check_export
+    from pycasta.analytic_union import check_export
     load = lambda p: json.loads(Path(p).read_text(encoding="utf-8-sig"))
     g, m, res = load(args.complex), load(args.manifest), load(args.results)
     check_export(g, m)

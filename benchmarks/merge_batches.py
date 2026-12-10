@@ -1,6 +1,6 @@
 r"""Merge a patch batch (re-run of failed proteins) into a main batch and recompute the ranking summary.
 Usage (cmd, env pycasta):
-  python merge_batches.py --main C:\data\pycasta2_coach420_se --patch C:\data\pycasta2_coach420_se_p_clean --out C:\data\pycasta2_coach420_merged
+  python merge_batches.py --main C:\data\pycasta_coach420_se --patch C:\data\pycasta_coach420_se_p_clean --out C:\data\pycasta_coach420_merged
 A protein is taken from --patch only if it is not 'ok' in --main and 'ok' in --patch. Nothing in the input folders is modified.
 Success at top-k = rank is present and <= k; ok_runs = ligands of proteins with run_status 'ok'; all_ligands = every ligand row."""
 import argparse, csv, json, sys

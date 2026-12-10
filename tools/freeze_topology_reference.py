@@ -1,7 +1,7 @@
 """Freeze a v2 topology reference only if the run matches a declared radii reference."""
 import argparse,hashlib,json,subprocess
 from pathlib import Path
-from pycasta2 import cast_alpha
+from pycasta import cast_alpha
 ROOT=Path(__file__).resolve().parent
 p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('--complex',required=True,type=Path)

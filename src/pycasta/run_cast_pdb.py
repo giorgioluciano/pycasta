@@ -17,7 +17,7 @@ def main():
     parser.add_argument("--alpha-squared", type=float, default=0.0)
     parser.add_argument("--reference-manifest", type=Path)
     parser.add_argument("--reference-topology", type=Path)
-    from pycasta2.radius_models import MODELS, ALIASES, assign
+    from pycasta.radius_models import MODELS, ALIASES, assign
     parser.add_argument('--radius-model', choices=MODELS + tuple(ALIASES), default='pycasta_universal')
     parser.add_argument('--param-file', type=Path)
     parser.add_argument('--radii-file', type=Path)
@@ -29,7 +29,7 @@ def main():
         parser.error('--radii-file applies only to explicit')
     if not a.pdb.is_file() or not math.isfinite(a.alpha_squared) or a.samples < 0 or a.samples == 1:
         parser.error("Need an existing PDB, finite alpha_squared and samples=0 or >=2")
-    from pycasta2.pdbio import load_and_separate_pdb, calculate_atomic_radii
+    from pycasta.pdbio import load_and_separate_pdb, calculate_atomic_radii
     import pocketlab.core as core
     import numpy as np
     coord, ligand, _, ppdb = load_and_separate_pdb(str(a.pdb.resolve()))
@@ -74,7 +74,7 @@ def main():
     for path, data in ((gp, g), (mp, manifest)):
         with path.open("x", encoding="utf-8") as f:
             json.dump(data, f, indent=2, allow_nan=False)
-    cmd = [sys.executable, "-m", "pycasta2.cast_alpha", "--complex", str(gp), "--manifest", str(mp),
+    cmd = [sys.executable, "-m", "pycasta.cast_alpha", "--complex", str(gp), "--manifest", str(mp),
            "--samples", str(a.samples), "--out", str(dest / "alpha_results")]
     if a.reference_topology:
         cmd.extend(["--reference-topology", str(a.reference_topology)])

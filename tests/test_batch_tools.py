@@ -9,8 +9,8 @@ from types import SimpleNamespace
 
 import numpy as np
 
-from pycasta2 import batch_pycasta as bp
-from pycasta2 import fetch_pdb as fp
+from pycasta import batch_pycasta as bp
+from pycasta import fetch_pdb as fp
 
 
 def het(serial, name, res, chain, seq, x, y, z, el):
@@ -90,7 +90,7 @@ class RunOneTests(unittest.TestCase):
 
         def runner(cmd, **kw):
             calls.append(cmd)
-            if "pycasta2.run_cast_pdb" in cmd:
+            if "pycasta.run_cast_pdb" in cmd:
                 write_run(Path(cmd[cmd.index("--out") + 1]), [5.0])
             return SimpleNamespace(returncode=0, stdout="", stderr="")
 
@@ -124,7 +124,7 @@ class RunOneTests(unittest.TestCase):
 
     def test_measures_failure_is_recorded_not_fatal(self):
         def runner(cmd, **kw):
-            if "pycasta2.run_cast_pdb" in cmd:
+            if "pycasta.run_cast_pdb" in cmd:
                 write_run(Path(cmd[cmd.index("--out") + 1]), [5.0])
                 return SimpleNamespace(returncode=0, stdout="", stderr="")
             return SimpleNamespace(returncode=1, stdout="", stderr="measure error")

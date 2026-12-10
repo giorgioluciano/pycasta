@@ -1,6 +1,6 @@
 import unittest
-from pycasta2.castp_radii import protor_radius, P_RADIUS
-from pycasta2.radius_models import MODELS
+from pycasta.castp_radii import protor_radius, P_RADIUS
+from pycasta.radius_models import MODELS
 
 
 class ProtorSeP(unittest.TestCase):

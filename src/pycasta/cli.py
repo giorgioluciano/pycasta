@@ -1,14 +1,14 @@
-"""Command line entry point: pycasta2 run | batch | measures."""
+"""Command line entry point: pycasta run | batch | measures."""
 import sys
 
-USAGE = """usage: pycasta2 COMMAND [options]
+USAGE = """usage: pycasta COMMAND [options]
 
 commands:
-  run       analyze one PDB file         (pycasta2 run FILE.pdb --out DIR)
-  batch     analyze a directory of PDBs  (pycasta2 batch --pdb-dir DIR --out DIR)
+  run       analyze one PDB file         (pycasta run FILE.pdb --out DIR)
+  batch     analyze a directory of PDBs  (pycasta batch --pdb-dir DIR --out DIR)
   measures  exact measures for a finished run (slow, optional)
 
-Use: pycasta2 COMMAND --help for the options of each command.
+Use: pycasta COMMAND --help for the options of each command.
 The exact backend (pocketlab, CGAL) must be installed separately.
 """
 
@@ -16,7 +16,7 @@ The exact backend (pocketlab, CGAL) must be installed separately.
 def _need_backend():
     import importlib.util
     if importlib.util.find_spec("pocketlab") is None:
-        print("pycasta2: the exact backend 'pocketlab' is not installed.\n"
+        print("pycasta: the exact backend 'pocketlab' is not installed.\n"
               "Get it from https://github.com/giorgioluciano/pocketlab (GPL-3.0-or-later; "
               "needs CGAL to build).", file=sys.stderr)
         return False
@@ -31,19 +31,19 @@ def main(argv=None):
     cmd, rest = argv[0], argv[1:]
     if cmd == "--version":
         from importlib.metadata import version
-        print(version("pycasta2"))
+        print(version("pycasta"))
         return 0
     if cmd in ("run", "batch") and not _need_backend():
         return 2
     if cmd == "run":
-        from pycasta2 import run_cast_pdb
-        sys.argv = ["pycasta2 run"] + rest
+        from pycasta import run_cast_pdb
+        sys.argv = ["pycasta run"] + rest
         return run_cast_pdb.main() or 0
     if cmd == "batch":
-        from pycasta2 import batch_pycasta
+        from pycasta import batch_pycasta
         return batch_pycasta.main(rest) or 0
     if cmd == "measures":
-        from pycasta2 import analytic_report
+        from pycasta import analytic_report
         return analytic_report.main(rest) or 0
     print("unknown command: %s\n\n%s" % (cmd, USAGE), file=sys.stderr)
     return 2

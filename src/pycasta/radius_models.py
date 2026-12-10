@@ -60,7 +60,7 @@ def lookup_records(records, table):
 
 def _legacy_table():
     try:
-        from pycasta2.pdbio import ATOMIC_RADII_DICT, DEFAULT_RADIUS
+        from pycasta.pdbio import ATOMIC_RADII_DICT, DEFAULT_RADIUS
     except ImportError:
         return None, None
     return dict(ATOMIC_RADII_DICT), DEFAULT_RADIUS
@@ -120,7 +120,7 @@ def assign(model, ppdb, coordinates, pdb_path, legacy_values, param_file=None, r
                     documentation_date='FAQ prepared 1996-10-25; modified 1996-10-28; not a release date',
                     limitations='No terminal inference, no aliases, zero radii rejected; no CAST 1998 equivalence claim')
     elif model in ('castp_protor', 'castp_protor_se', 'castp_protor_se_p'):
-        from pycasta2.castp_radii import protor_radius
+        from pycasta.castp_radii import protor_radius
         for col in ('alt_loc','insertion'):
             if col in df and df[col].fillna('').astype(str).str.strip().ne('').any():
                 raise ValueError('Unvalidated input context: '+col)
@@ -141,7 +141,7 @@ def assign(model, ppdb, coordinates, pdb_path, legacy_values, param_file=None, r
                     status='ProtOr radii; not certified equivalent to CASTp' + ('; SE atom of MET treated as S' if model != 'castp_protor' else '') + ('; P atoms 1.82 A (NucProt P4H0u)' if model == 'castp_protor_se_p' else ''),
                     limitations='Hydrogens rejected, only C/N/O/S supported' + (' plus P' if model == 'castp_protor_se_p' else '') + ', alt_loc/insertion rejected, ATOM records only')
     elif model == 'vadar15_richards':
-        from pycasta2.vadar15_richards import assign_dataframe
+        from pycasta.vadar15_richards import assign_dataframe
         base, details = assign_dataframe(df)
         meta.update(details)
     else:

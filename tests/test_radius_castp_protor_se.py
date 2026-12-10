@@ -1,6 +1,6 @@
 import unittest
 
-from pycasta2.radius_models import MODELS, assign
+from pycasta.radius_models import MODELS, assign
 from test_radius_castp_protor import ROWS, make
 
 SE_ROWS = [

@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from pycasta2.castp_radii import build_radii, parse_atoms, protor_radius
+from pycasta.castp_radii import build_radii, parse_atoms, protor_radius
 
 PDB = (
     "ATOM      1  N   ALA A   1      10.000  10.000  10.000  1.00  0.00           N  \n"
