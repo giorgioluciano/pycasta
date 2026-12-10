@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 2.0.0
 
 - New package `pycasta` with the commands `run`, `batch` and `measures`.
 - The exact weighted alpha complex comes from the external backend `pocketlab`
